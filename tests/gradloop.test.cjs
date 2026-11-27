@@ -17,11 +17,12 @@ test('GradLoop has an independent static project page with its verified full nam
   assert.match(html, /lang="zh-CN"/);
 });
 
-test('homepage links to the detail page, current demo and source repositories', () => {
-  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(html, /href="projects\/gradloop\/"/);
-  assert.match(html, /href="demo\/gradloop\/"/);
-  assert.match(html, /href="https:\/\/github\.com\/Iroha-P\/gradloop-ragsdk-omni-training"/);
+test('homepage or launches directory links to the detail page, current demo and source repositories', () => {
+  const launchesHtml = fs.readFileSync(path.join(root, 'launches.html'), 'utf8');
+  const howHtml = fs.readFileSync(path.join(root, 'how-i-work.html'), 'utf8');
+  assert.match(launchesHtml, /href="projects\/gradloop\/"/);
+  assert.match(launchesHtml, /href="demo\/gradloop\/"/);
+  assert.match(howHtml, /href="https:\/\/github\.com\/Iroha-P\/gradloop-ragsdk-omni-training"/);
 });
 
 test('every local link, image, stylesheet and script on the project page resolves', () => {

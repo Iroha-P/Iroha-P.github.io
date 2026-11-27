@@ -7,6 +7,10 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'script.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const casebookHtml = fs.readFileSync(path.join(root, 'casebook.html'), 'utf8');
+const launchesHtml = fs.readFileSync(path.join(root, 'launches.html'), 'utf8');
+const howIWorkHtml = fs.readFileSync(path.join(root, 'how-i-work.html'), 'utf8');
+const aboutHtml = fs.readFileSync(path.join(root, 'about.html'), 'utf8');
 
 function loadScript(fetchImpl) {
   const elements = { '#repoList': { innerHTML: '' }, '#repoStatus': {}, '#copyright': {} };
@@ -36,20 +40,18 @@ test('the homepage explicitly includes LLM applications, Agent and multimodal wo
   assert.match(html, /Agent、RAG 与多模态/);
 });
 
-test('the AIRI feature precedes the two featured case studies on the homepage', () => {
-  const airi = html.indexOf('id="airi"');
-  const featuredStart = html.indexOf('id="featured"');
-  assert.ok(airi >= 0 && airi < featuredStart);
-  assert.match(html.slice(airi, featuredStart), /assets\/hero-airi-character-original.png/);
-  assert.match(html, /href="#featured">探索我的作品/);
-  const featured = html.slice(html.indexOf('id="featured"'), html.indexOf('id="work"'));
+test('the AIRI feature lives on the homepage and casebook holds the two featured case studies', () => {
+  assert.match(html, /id="airi"/);
+  assert.match(html, /assets\/hero-airi-character-original\.png/);
+  assert.match(html, /href="casebook\.html">进入精选案例/);
+  const featured = casebookHtml.slice(casebookHtml.indexOf('id="featured"'));
   const titles = Array.from(featured.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1].replace(/<[^>]+>/g, ''));
   assert.deepEqual(titles, ['SeaMe AI 电商工具平台', '职航 CareerPilot']);
   for (const filename of ['ecommerce-ai-tools', 'careerpilot']) {
     const location = `cases/${filename}.html`;
     assert.ok(featured.includes(`href="${location}"`));
     const localCase = fs.readFileSync(path.join(root, location), 'utf8');
-    assert.ok(localCase.includes('href="../index.html#featured"'));
+    assert.ok(localCase.includes('href="../casebook.html"'));
   }
   const publicSiteLink = 'href="https://www.seame.ai/zh/"';
   const seaMe = fs.readFileSync(path.join(root, 'cases/ecommerce-ai-tools.html'), 'utf8');
@@ -58,7 +60,7 @@ test('the AIRI feature precedes the two featured case studies on the homepage', 
 });
 
 test('the version page links the current homepage and a fixed archive commit', () => {
-  assert.match(html, /href="history\/">版本历史<\/a>/);
+  assert.match(html + aboutHtml, /href="history\/">版本历史/);
   const historyPath = path.join(root, 'history');
   const history = fs.readFileSync(path.join(historyPath, 'index.html'), 'utf8');
   assert.match(history, /AI 产品经理作品集（当前版本）/);
@@ -71,28 +73,31 @@ test('the version page links the current homepage and a fixed archive commit', (
 });
 
 test('GradLoop leads the additional projects without removing any existing project', () => {
-  const additionalProjects = html.slice(html.indexOf('id="work"'), html.indexOf('id="contributions"'));
+  const additionalProjects = launchesHtml.slice(launchesHtml.indexOf('id="work"'));
   const titles = Array.from(additionalProjects.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1]);
   assert.deepEqual(titles.slice(0, 6), [
     'GradLoop', 'MultiModal-QC', 'AIRI Memory Agent', 'MiniBox', 'Code Island', 'Image2 Local Studio',
   ]);
-  assert.match(html, /测试集 n=173：Accuracy 89\.02%、F1 0\.893、ROUGE-L 0\.249/);
-  assert.match(html, /GPT-SoVITS/);
-  assert.match(html, /LoRA\/QLoRA/);
+  assert.match(launchesHtml + howIWorkHtml, /89\.02% Acc/);
+  assert.match(howIWorkHtml, /测试集 n=173：Accuracy 89\.02%、F1 0\.893、ROUGE-L 0\.249/);
+  assert.match(launchesHtml, /GPT-SoVITS/);
+  assert.match(aboutHtml, /LoRA\/QLoRA/);
 });
 
 test('GradLoop distinguishes the public synthetic demo from the local model lab', () => {
-  assert.match(html, /公开演示[^<]*合成语料/);
-  assert.match(html, /10\/10/);
-  assert.match(html, /固定 5 例评测未获提升，保留 Base/);
-  assert.match(html, /https:\/\/github\.com\/Iroha-P\/gradloop-ragsdk-omni-training/);
+  assert.match(launchesHtml, /公开演示[^<]*合成语料/);
+  assert.match(howIWorkHtml, /10\/10/);
+  assert.match(howIWorkHtml, /固定 5 例评测未获提升，保留 Base/);
+  assert.match(howIWorkHtml, /https:\/\/github\.com\/Iroha-P\/gradloop-ragsdk-omni-training/);
 });
 
 test('case numbers remain consecutive and all local images exist', () => {
-  const numbers = Array.from(html.matchAll(/class="case-number [^"]+">(\d+)/g), (match) => match[1]);
+  const numbers = Array.from(launchesHtml.matchAll(/class="case-number [^"]+">(\d+)/g), (match) => match[1]);
   assert.deepEqual(numbers, ['01', '02', '03', '04', '05', '06']);
-  for (const [, filename] of html.matchAll(/<img[^>]+src="(assets\/[^\"]+)"/g)) {
-    assert.ok(fs.existsSync(path.join(root, filename)), `Missing image: ${filename}`);
+  for (const pageText of [html, casebookHtml, launchesHtml, howIWorkHtml, aboutHtml]) {
+    for (const [, filename] of pageText.matchAll(/<img[^>]+src="(assets\/[^\"]+)"/g)) {
+      assert.ok(fs.existsSync(path.join(root, filename)), `Missing image: ${filename}`);
+    }
   }
 });
 
