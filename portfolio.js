@@ -5,7 +5,7 @@ const pathname = window.location.pathname;
 const isSubpage = pathname.includes('/cases/') || pathname.includes('/history/');
 const rootPrefix = isSubpage ? '../' : '';
 
-// 0. Smooth Awwwards-Style Page Curtain Transitions
+// 0. Smooth Awwwards / few.io Directional Page-Turn Curtain Transition
 const curtain = document.createElement('div');
 curtain.className = 'few-page-curtain';
 curtain.setAttribute('aria-hidden', 'true');
@@ -19,6 +19,7 @@ function navigateWithCurtain(targetUrl) {
     return;
   }
   isNavigating = true;
+  document.body.classList.add('is-exiting');
   curtain.classList.remove('is-leaving');
   curtain.classList.add('is-entering');
   window.setTimeout(() => {
@@ -28,13 +29,14 @@ function navigateWithCurtain(targetUrl) {
 
 window.addEventListener('pageshow', (e) => {
   isNavigating = false;
+  document.body.classList.remove('is-exiting');
   curtain.classList.remove('is-entering', 'is-leaving');
   if (e.persisted && document.body.classList.contains('few-menu-active')) {
     document.body.classList.remove('few-menu-active');
   }
 });
 
-// Intercept internal multi-page links for smooth curtain transitions
+// Intercept same-origin multi-page navigation for seamless page-turn transitions
 document.addEventListener('click', (e) => {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
@@ -50,7 +52,6 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (resolved.origin !== window.location.origin) return;
-  // Same-page hash navigation stays instant scroll
   if (resolved.pathname === window.location.pathname && resolved.search === window.location.search) return;
 
   e.preventDefault();
@@ -111,7 +112,7 @@ const applyCategoryFilter = (category) => {
 filterPills.forEach((pill) => pill.addEventListener('click', () => applyCategoryFilter(pill.dataset.filter)));
 if (domainSelect) domainSelect.addEventListener('change', (e) => applyCategoryFilter(e.target.value));
 
-// 3. Interactive Stacked Principle Deck (how-i-work.html — inspired by few.io/what-we-do)
+// 3. Interactive 3D Stacked Principle Deck (how-i-work.html — few.io/what-we-do style)
 const principleDeck = document.querySelector('.principle-deck');
 if (principleDeck) {
   const cards = [...principleDeck.querySelectorAll('.principle-card')];
@@ -148,28 +149,13 @@ if (principleDeck) {
   syncDeck();
 }
 
-// 4. Exclusive Single-Open Accordion
-const decisionItems = [...document.querySelectorAll('.decision-accordion .decision-item')];
-if (decisionItems.length > 1) {
-  decisionItems.forEach((item) => {
-    item.addEventListener('toggle', () => {
-      if (item.open) {
-        decisionItems.forEach((other) => {
-          if (other !== item && other.open) other.removeAttribute('open');
-        });
-      }
-    });
-  });
-}
-
-// 5. Sticky Header Scroll State + Active Nav Highlight + Full-Screen Menu Overlay
+// 4. Sticky Header Scroll State + Borderless Top Nav + Full-Screen Menu Overlay
 const headerEl = document.querySelector('header');
 if (headerEl) {
   const onHeaderScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 24);
   window.addEventListener('scroll', onHeaderScroll, { passive: true });
   onHeaderScroll();
 
-  // Inject desktop top nav if not present on subpages like cases/*.html
   if (!headerEl.querySelector('.few-top-nav') && headerEl.querySelector('.few-header-actions')) {
     const navEl = document.createElement('nav');
     navEl.className = 'few-top-nav';
@@ -184,7 +170,6 @@ if (headerEl) {
     headerEl.insertBefore(navEl, headerEl.querySelector('.few-header-actions'));
   }
 
-  // Highlight active route in desktop top nav
   const pageName = pathname.split('/').pop() || 'index.html';
   headerEl.querySelectorAll('.few-top-nav a').forEach((a) => {
     const navKey = a.dataset.nav;
@@ -210,12 +195,12 @@ if (!menuOverlay && headerEl) {
   menuOverlay.setAttribute('aria-modal', 'true');
   menuOverlay.setAttribute('aria-label', '站点主菜单');
   menuOverlay.innerHTML = `
-    <div class="few-menu-inner wrap">
+    <div class="few-menu-inner">
       <div class="few-menu-primary">
         <ul class="few-menu-links">
-          <li style="--i:0"><a href="${rootPrefix}index.html">HOME <span class="menu-cn">首页门户</span></a></li>
-          <li style="--i:1"><a href="${rootPrefix}casebook.html">CASEBOOK <span class="menu-cn">精选案例</span> <span class="menu-rocket" aria-hidden="true">🚀</span></a></li>
-          <li style="--i:2"><a href="${rootPrefix}launches.html">ALL LAUNCHES <span class="menu-cn">项目目录</span></a></li>
+          <li style="--i:0"><a href="${rootPrefix}index.html">HOME <span class="menu-cn">首页</span></a></li>
+          <li style="--i:1"><a href="${rootPrefix}casebook.html">CASEBOOK <span class="menu-cn">精选案例</span></a></li>
+          <li style="--i:2"><a href="${rootPrefix}launches.html">LAUNCHES <span class="menu-cn">项目目录</span> <span aria-hidden="true">🚀</span></a></li>
           <li style="--i:3"><a href="${rootPrefix}how-i-work.html">HOW I WORK <span class="menu-cn">产品判断与开源</span></a></li>
           <li style="--i:4"><a href="${rootPrefix}about.html">ABOUT ME <span class="menu-cn">能力与仓库</span></a></li>
         </ul>
@@ -266,7 +251,7 @@ if (menuToggleBtn && menuOverlay) {
   });
 }
 
-// 6. Case Study Sticky TOC Scroll-Spy
+// 5. Case Study Sticky TOC Scroll-Spy
 const tocLinks = [...document.querySelectorAll('.few-case-rail .rail-toc-group a[href^="#"]')];
 if (tocLinks.length) {
   const sections = tocLinks
@@ -293,7 +278,7 @@ if (tocLinks.length) {
   updateActiveToc();
 }
 
-// 7. Lightweight GPU-Composited Cursor Badge (only over card media / blank areas, never over text)
+// 6. Lightweight GPU-Composited Cursor Badge (only over blank/media areas, never over text)
 if (finePointer && !reducedMotion) {
   const badge = document.createElement('div');
   badge.className = 'few-cursor-badge';
@@ -301,7 +286,7 @@ if (finePointer && !reducedMotion) {
   badge.innerHTML = '<span>VIEW WORK</span>';
   document.body.appendChild(badge);
   const badgeText = badge.querySelector('span');
-  const textSelector = 'p, small, li, code, td, th, blockquote, h1, h2, h3, a:not(.project-media):not(.few-row-arrow), button, summary, .tags span';
+  const textSelector = 'p, small, li, code, td, th, blockquote, h1, h2, h3, a:not(.project-media):not(.few-row-arrow):not(.index-row), button, summary, .tags span';
 
   document.querySelectorAll('[data-cursor-label]').forEach((card) => {
     card.addEventListener('mousemove', (e) => {
@@ -311,14 +296,14 @@ if (finePointer && !reducedMotion) {
         return;
       }
       badgeText.textContent = card.dataset.cursorLabel || 'VIEW WORK';
-      badge.style.transform = `translate3d(${e.clientX - 48}px, ${e.clientY - 48}px, 0) scale(1)`;
+      badge.style.transform = `translate3d(${e.clientX - 52}px, ${e.clientY - 52}px, 0) scale(1)`;
       badge.classList.add('is-visible');
     }, { passive: true });
     card.addEventListener('mouseleave', () => badge.classList.remove('is-visible'));
   });
 }
 
-// 8. Inject Floating AIRI Badge across Pages
+// 7. Restore few.io-style Bottom-Right Rotating Floating AIRI Badge across all pages
 if (!document.querySelector('.few-airi-float')) {
   const floatEl = document.createElement('a');
   floatEl.className = 'few-airi-float';

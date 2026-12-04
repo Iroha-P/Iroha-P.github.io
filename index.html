@@ -3,26 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0c0414">
+  <meta name="theme-color" content="#08030f">
   <title>Wednesday / Iroha-P | AI 产品 · 大模型应用 · Agent · 多模态</title>
-  <meta name="description" content="Wednesday / Iroha-P 的 AI 产品经理与大模型应用作品集。按 Awwwards 独立专栏组织：精选案例、6 大项目目录、产品判断与开源贡献。">
+  <meta name="description" content="Wednesday / Iroha-P 的 AI 产品经理与大模型应用作品集。围绕 Agent、RAG 与多模态，按独立专栏展示精选案例、项目目录、产品判断与开源贡献。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="casebook.css">
+  <link rel="stylesheet" href="few.css?v=20261205">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<a class="skip" href="#portal">跳到页面导航</a>
+<a class="skip" href="#explore">跳到专栏目录</a>
 
 <header class="few-glass-header">
   <a class="brand" href="index.html">
-    <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/247766815?v=4" alt="Iroha-P 头像" width="40" height="40">
-    <span class="brand-text">
-      <em class="brand-signature" aria-hidden="true">Wednesday</em>
-      <span class="brand-name">Iroha-P · AI Product</span>
-    </span>
+    <em class="brand-signature">Wednesday</em>
+    <span class="brand-sub">AI Product</span>
   </a>
   <nav class="few-top-nav" aria-label="主导航">
     <a href="index.html" data-nav="index" class="is-current" aria-current="page">首页</a>
@@ -32,7 +28,7 @@
     <a href="about.html" data-nav="about">关于我</a>
   </nav>
   <div class="few-header-actions">
-    <a class="few-launches-quick" href="launches.html"><span class="rocket-icon" aria-hidden="true">🚀</span> LAUNCHES</a>
+    <a class="few-launches-quick" href="launches.html"><span aria-hidden="true">🚀</span> LAUNCHES</a>
     <button type="button" class="few-menu-toggle" aria-expanded="false" aria-controls="few-fullscreen-menu" aria-label="打开全屏主菜单">
       <span class="menu-bar"></span>
       <span class="menu-bar"></span>
@@ -42,162 +38,150 @@
 </header>
 
 <main class="page-stage">
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="dot"></span> AI APPLICATIONS × PRODUCT THINKING</div>
-      <h1><em class="art-serif">From Model</em> 让模型能力，<br>成为<span>可用的产品。</span></h1>
-      <p class="intro">你好，我是 Wednesday / Iroha-P。<br>围绕 Agent、RAG 与多模态，<br>把问题拆清楚，把应用做出来，把效果讲明白。</p>
-      <div class="hero-actions">
-        <a class="button primary" href="casebook.html">进入精选案例 <span>↗</span></a>
-        <a class="text-link" href="launches.html">全部项目目录 <span>→</span></a>
+  <section class="wrap editorial-hero">
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> AI 产品经理 · AGENT · MULTIMODAL</div>
+        <h1><em class="art-serif">From Model to Product</em>让大模型能力，<br>成为<span class="serif-inline">可靠</span>的产品。</h1>
+        <p class="hero-lead">你好，我是 Wednesday / Iroha-P。围绕 Agent、RAG 与多模态应用，把用户场景拆清楚，把工程骨架做出来，用固定基线验证真实效果。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="casebook.html">进入精选案例 <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="launches.html">浏览全部 6 个项目 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="roleline">
-        <span>求职方向</span>
-        <strong>AI 产品经理</strong>
-        <strong>Agent 编排</strong>
-        <strong>大模型应用开发</strong>
+
+      <div class="hero-sculpture" aria-hidden="true">
+        <div class="sculpture-orb"></div>
+        <div class="sculpture-ring"></div>
+        <div class="sculpture-ring ring-2"></div>
+        <span class="sculpture-caption">AI · SYSTEM · PROOF</span>
       </div>
     </div>
-    <div class="hero-art" aria-label="从用户问题、知识和模型，到可验证应用的概念图">
-      <div class="art-top"><span>FROM IDEA TO IMPACT</span><span>FIG. 01</span></div>
-      <div class="orbit orbit-a"></div>
-      <div class="orbit orbit-b"></div>
-      <div class="art-label label-a"><span>01 / Understand</span><b>用户问题</b><small>场景 · 目标 · 边界</small></div>
-      <div class="core"><span>AI</span><small>BUILD WITH PURPOSE</small></div>
-      <div class="art-label label-b"><span>02 / Build</span><b>模型 × 工具</b><small>RAG · Agent · Multimodal</small></div>
-      <div class="art-label label-c"><span>03 / Verify</span><b>验证与反馈</b><small>证据 · 基线 · 迭代</small></div>
-      <span class="spark spark-a">✳</span>
-      <span class="spark spark-b">+</span>
-      <div class="art-bottom"><span>RESEARCH → PROTOTYPE → SYSTEM</span><span class="tiny-dot"></span></div>
+
+    <div class="hero-disciplines" aria-label="核心求职与能力方向">
+      <span class="hero-disciplines-label">CORE FOCUS</span>
+      <div class="hero-disciplines-list">
+        <span>AI 产品策划</span>
+        <span>Agent 状态流编排</span>
+        <span>Prompt &amp; 长期记忆</span>
+        <span>多模态评测与归因</span>
+        <span>全栈原型交付</span>
+      </div>
     </div>
   </section>
 
-  <div class="ticker">
-    <div class="wrap">
-      <span>AI PRODUCT</span><b>✳</b>
-      <span>AGENT ORCHESTRATION</span><b>✳</b>
-      <span>PROMPT &amp; MEMORY</span><b>✳</b>
-      <span>MULTIMODAL</span><b>✳</b>
-      <span>EVALUATION</span>
-    </div>
-  </div>
-
-  <section id="portal" class="wrap portal-section" aria-labelledby="portal-title">
-    <div class="section-head">
+  <section id="explore" class="wrap editorial-index" aria-labelledby="explore-title">
+    <div class="index-header">
       <div>
-        <div class="eyebrow">PORTFOLIO DIRECTORY</div>
-        <h2 id="portal-title"><em class="art-serif">Explore Sections</em> 分栏探索我的作品与思考</h2>
+        <div class="eyebrow">PORTFOLIO SECTIONS</div>
+        <h2 id="explore-title"><em class="art-serif">Navigate</em> 按独立专栏翻阅作品集</h2>
       </div>
-      <p>点击任意独立专栏进入展示页，无冗长堆积。</p>
+      <p>点击任意一行，平滑切换至对应专栏页面。</p>
     </div>
 
-    <div class="portal-grid">
-      <a class="portal-card" href="casebook.html" data-cursor-label="OPEN PAGE">
-        <div>
-          <div class="portal-card-top">
-            <span class="portal-index">01 / CASEBOOK · 精选案例</span>
-            <span class="portal-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3>海艺 SeaMe 平台 &amp; 职航 CareerPilot</h3>
-          <p>深入拆解实习规范工程与 Agent 竞赛闭环：880 行接入 Prompt、透明代理计费与 20 条固定回归测试。</p>
+    <div class="index-rows">
+      <a class="index-row" href="casebook.html" data-cursor-label="OPEN PAGE">
+        <span class="index-row-num">01</span>
+        <div class="index-row-main">
+          <h3>CASEBOOK</h3>
+          <p class="index-row-sub">精选产品案例 · 海艺 SeaMe AI 电商平台 &amp; 职航 CareerPilot</p>
         </div>
-        <div class="portal-metrics">
-          <span>6 类 AI 工具统一</span>
-          <span>星火杯全球总决赛二等奖</span>
-          <span>完整 2 篇深度复盘</span>
-        </div>
+        <div class="index-row-preview" aria-hidden="true"><img src="assets/gradloop-public-qa.png" alt="" loading="lazy"></div>
+        <span class="index-row-meta">880 行接入规范 · 星火杯二等奖</span>
+        <span class="row-arrow-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </span>
       </a>
 
-      <a class="portal-card" href="launches.html" data-cursor-label="OPEN PAGE">
-        <div>
-          <div class="portal-card-top">
-            <span class="portal-index">02 / ALL LAUNCHES · 项目目录</span>
-            <span class="portal-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3>全部 6 大落地与实验项目</h3>
-          <p>按领域筛选、切换产品/技术视角，快速浏览 GradLoop、MultiModal-QC、AIRI、MiniBox 与桌面端 AI 工具。</p>
+      <a class="index-row" href="launches.html" data-cursor-label="OPEN PAGE">
+        <span class="index-row-num">02</span>
+        <div class="index-row-main">
+          <h3>ALL LAUNCHES</h3>
+          <p class="index-row-sub">全部 6 大项目目录 · GradLoop / MultiModal-QC / AIRI / MiniBox / Code Island / Image2</p>
         </div>
-        <div class="portal-metrics">
-          <span>MultiModal-QC 89.02% Acc</span>
-          <span>GradLoop 专题 + Demo</span>
-          <span>MiniBox 社区推荐</span>
-        </div>
+        <div class="index-row-preview" aria-hidden="true"><img src="assets/multimodal-qc.png" alt="" loading="lazy"></div>
+        <span class="index-row-meta">多领域筛选 · 产品/技术双视角</span>
+        <span class="row-arrow-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </span>
       </a>
 
-      <a class="portal-card" href="how-i-work.html" data-cursor-label="OPEN PAGE">
-        <div>
-          <div class="portal-card-top">
-            <span class="portal-index">03 / HOW I WORK · 产品判断与开源</span>
-            <span class="portal-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3>三大 AI 产品原则 &amp; 昇腾 RAGSDK</h3>
-          <p>如何切分模型生成与规则边界、坚持固定回归集诚实评测，以及华为昇腾官方仓 PR #130 合入记录。</p>
+      <a class="index-row" href="how-i-work.html" data-cursor-label="OPEN PAGE">
+        <span class="index-row-num">03</span>
+        <div class="index-row-main">
+          <h3>HOW I WORK</h3>
+          <p class="index-row-sub">三大 AI 产品原则交互展台 &amp; 华为昇腾 RAGSDK 开源合入记录</p>
         </div>
-        <div class="portal-metrics">
-          <span>交互式卡片展台</span>
-          <span>Ascend/RAGSDK PR #130</span>
-          <span>910B3 端到端验证</span>
-        </div>
+        <div class="index-row-preview" aria-hidden="true"><img src="assets/airi-gemma.png" alt="" loading="lazy"></div>
+        <span class="index-row-meta">Ascend PR #130 已合并</span>
+        <span class="row-arrow-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </span>
       </a>
 
-      <a class="portal-card" href="about.html" data-cursor-label="OPEN PAGE">
-        <div>
-          <div class="portal-card-top">
-            <span class="portal-index">04 / ABOUT ME · 能力与仓库</span>
-            <span class="portal-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3>能力全景 · GitHub 仓库 · 版本档案</h3>
-          <p>了解我的 AI 产品与研发技术栈、检索全部公开代码库实时索引，或访问历史视觉设计存档。</p>
+      <a class="index-row" href="about.html" data-cursor-label="OPEN PAGE">
+        <span class="index-row-num">04</span>
+        <div class="index-row-main">
+          <h3>ABOUT ME</h3>
+          <p class="index-row-sub">个人能力栈全景 · 全部 GitHub 公开仓库索引 · 版本历史存档</p>
         </div>
-        <div class="portal-metrics">
-          <span>产品与全栈开发栈</span>
-          <span>公开仓库索引</span>
-          <span>米白紫色存档入口</span>
-        </div>
+        <div class="index-row-preview" aria-hidden="true"><img src="assets/code-island.png" alt="" loading="lazy"></div>
+        <span class="index-row-meta">产品策划 × 工程落地</span>
+        <span class="row-arrow-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </span>
       </a>
     </div>
   </section>
 
-  <section class="wrap airi-feature" id="airi" aria-labelledby="airi-feature-title">
-    <div class="airi-feature-image">
+  <section class="wrap airi-spotlight" id="airi" aria-labelledby="airi-title">
+    <div class="airi-spotlight-media">
       <img src="assets/hero-airi-character-original.png" alt="AIRI 蓝发角色形象" width="1000" height="650" loading="lazy" decoding="async">
     </div>
-    <div class="airi-feature-copy">
-      <div class="eyebrow">FEATURED PRACTICE / AIRI MEMORY AGENT</div>
-      <h2 id="airi-feature-title"><em class="art-serif">Warmth &amp; Proof</em> 让交互有温度，<br>让记忆有依据。</h2>
-      <p>解耦「可核实的事实记忆」与「角色语气行为」，通过冲突审核台与 RAG 构建可追溯的本地陪伴 Agent。</p>
-      <div class="tags"><span>长期记忆开发</span><span>冲突审核台</span><span>Gemma / RAG</span></div>
-      <div class="airi-feature-actions">
+    <div class="airi-spotlight-copy">
+      <div class="eyebrow">IN PRACTICE / AIRI MEMORY AGENT</div>
+      <h2 id="airi-title"><em class="art-serif">Warmth &amp; Proof</em>让交互有温度，让记忆有依据。</h2>
+      <p>独立开发长期记忆与冲突审核模块，把「可核实的事实记忆」与「角色语气行为」解耦，打造可追溯的本地陪伴 Agent。</p>
+      <div class="airi-spotlight-actions">
         <a class="button primary" href="cases/airi-memory.html">阅读 AIRI 案例 →</a>
-        <a class="button airi-site" href="https://iroha-p.github.io/airi-gemma/" target="_blank" rel="noopener">项目网站 ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap contact few-footer-card" style="margin-top: 56px;">
-    <div class="few-footer-grid">
-      <div>
-        <div class="eyebrow">LET’S BUILD SOMETHING USEFUL</div>
-        <h2>期待让 AI，<br>解决下一个具体问题。</h2>
-      </div>
-      <div>
-        <p>AI 产品经理 / Agent 编排 / 大模型应用开发</p>
-        <a href="https://github.com/Iroha-P" target="_blank" rel="noopener" class="round-link" aria-label="访问我的 GitHub">↗</a>
+        <a class="text-link" href="https://iroha-p.github.io/airi-gemma/" target="_blank" rel="noopener">访问项目网站 ↗</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <a href="index.html" class="footer-brand">W. / Iroha-P</a>
-  <span>Wednesday / Iroha-P</span>
-  <div class="footer-links">
-    <a href="about.html">关于我与仓库</a>
-    <a href="history/">版本历史</a>
-    <a href="#">回到顶部 ↑</a>
+<footer class="few-light-footer">
+  <div class="wrap">
+    <div class="footer-marquee-card" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>WE BUILD <em>reliable</em> AI PRODUCTS ✳</span>
+        <span>AGENT · RAG · MULTIMODAL ✳</span>
+        <span>WE BUILD <em>reliable</em> AI PRODUCTS ✳</span>
+        <span>AGENT · RAG · MULTIMODAL ✳</span>
+      </div>
+    </div>
+
+    <div class="footer-light-grid">
+      <div>
+        <a class="footer-light-cta" href="https://github.com/Iroha-P" target="_blank" rel="noopener">GET IN TOUCH <span aria-hidden="true">→</span></a>
+        <p class="footer-light-role">Wednesday / Iroha-P · AI 产品经理 / Agent 编排 / 大模型应用开发</p>
+      </div>
+      <div class="footer-light-links">
+        <a href="casebook.html">精选案例</a>
+        <a href="launches.html">项目目录</a>
+        <a href="how-i-work.html">产品判断</a>
+        <a href="about.html">关于我</a>
+        <a href="history/">版本历史</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <span>© Wednesday / Iroha-P</span>
+      <a href="#">回到顶部 ↑</a>
+    </div>
   </div>
 </footer>
 
-<script src="portfolio.js" defer></script>
+<script src="portfolio.js?v=20261205" defer></script>
 </body>
 </html>
