@@ -8,7 +8,7 @@
   <meta name="description" content="Wednesday / Iroha-P 的 AI 产品判断、评测基线与华为昇腾 RAGSDK 开源贡献记录。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="casebook.css?v=20261205r5">
+  <link rel="stylesheet" href="casebook.css?v=20261205r6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -76,13 +76,39 @@
   <section class="approach" id="approach" style="padding-top: 36px; background: transparent; border-top: 0;">
     <div class="wrap">
       <div class="visual-banner-split">
-        <div class="visual-banner-media">
-          <img src="assets/product-strategy-cover.jpg" alt="三层水晶棱镜抽象艺术图：问题收窄、边界门控与基线验证" width="1440" height="810" loading="lazy" decoding="async">
+        <div class="tech-stage stage-strategy" aria-label="AI 产品三层决策架构图">
+          <div class="stage-top-meta">
+            <span>AI PRODUCT DECISION FRAMEWORK</span>
+            <span class="stage-top-pill">FIG. 02 · METHOD</span>
+          </div>
+          <div class="stage-ui-body">
+            <div class="stage-step-grid">
+              <div class="stage-mini-card">
+                <span>01 / FRAME</span>
+                <strong>收窄场景骨架</strong>
+                <small>880 行规范统一 6 类工具，先纯文本 MVP</small>
+              </div>
+              <div class="stage-mini-card">
+                <span>02 / GUARD</span>
+                <strong>切分模型与规则</strong>
+                <small>证据约束 + 冲突审核台 + 透明代理计费</small>
+              </div>
+              <div class="stage-mini-card">
+                <span>03 / VERIFY</span>
+                <strong>固定基线复测</strong>
+                <small>n=173 离线集 &amp; 20 条 Badcase 回归</small>
+              </div>
+            </div>
+            <div class="stage-terminal-line">
+              <span>HONEST EVAL BOUNDARY</span>
+              <strong>区分「跑通」与「提效」</strong>
+            </div>
+          </div>
         </div>
         <div class="visual-banner-copy">
-          <div class="eyebrow">01 / PRODUCT STRATEGY PRISM</div>
-          <h2>三道「水晶棱镜」过滤掉 AI 产品的不可控风险</h2>
-          <p>通用大模型本身是发散的概率引擎。优秀 AI 产品经理的核心价值，是搭建三道折射过滤层：<strong>第一道收窄场景骨架，第二道用确定性规则兜底，第三道用固定评测集诚实验证真伪提升</strong>。</p>
+          <div class="eyebrow">01 / PRODUCT STRATEGY</div>
+          <h2>三道「工程与规则防线」让 AI 产品真正可用、可控</h2>
+          <p>通用大模型本身是发散的概率引擎。AI 产品经理的核心价值，是搭建清晰的产品决策边界：<strong>先收窄场景骨架降本，再用确定性规则和审核门控兜底，最后用固定评测集诚实验证真伪提升</strong>。</p>
           <a class="button primary" href="casebook.html">去精选案例看落地 →</a>
         </div>
       </div>
@@ -118,8 +144,31 @@
         <p>不仅停留在个人玩具 Demo——将真实教学问答场景的公式清洗、向量召回、精排与昇腾 910B3 端到端验证提炼为工业级范例，直接反哺华为昇腾官方 RAGSDK 上游仓库。</p>
         <div class="tags"><span>Ascend / RAGSDK</span><span>PR #130 已合入主干</span><span>昇腾 910B3 21 项单测</span></div>
       </div>
-      <div class="visual-banner-media">
-        <img src="assets/ascend-ragsdk-cover.jpg" alt="华为昇腾 RAGSDK 知识检索引擎艺术视觉封面" width="1440" height="810" loading="lazy" decoding="async">
+      <div class="tech-stage stage-ascend" aria-label="华为昇腾 Ascend/RAGSDK 仓库 PR 真实记录展板">
+        <div class="stage-top-meta">
+          <span>GITCODE.COM / ASCEND / RAGSDK</span>
+          <span class="stage-top-pill">● UPSTREAM PRs</span>
+        </div>
+        <div class="stage-ui-body">
+          <div class="repo-pr-row">
+            <div>
+              <strong>PR #130 · 教培数学 RAG 最佳实践</strong>
+              <small>资料清洗 · LaTeX 公式规范化 · 切分检索与 Prompt 组装</small>
+            </div>
+            <b class="pr-status merged">Merged</b>
+          </div>
+          <div class="repo-pr-row">
+            <div>
+              <strong>PR #172 · RAGSDK 原生问答链路增强</strong>
+              <small>入库 / 向量召回 / 精排 / 生成全链路升级</small>
+            </div>
+            <b class="pr-status pending">CI Passed</b>
+          </div>
+          <div class="stage-terminal-line">
+            <span>Ascend 910B3 · pytest tests/</span>
+            <strong>21 / 21 passed ✓</strong>
+          </div>
+        </div>
       </div>
     </div>
 

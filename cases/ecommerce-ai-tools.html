@@ -8,7 +8,7 @@
   <meta name="description" content="SeaMe AI 电商工具平台实习复盘：用 880 行标准化接入 Prompt 统一 6 类生成工具 C 端交互，结合透明代理与两阶段计费实现平台级成本归因。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../casebook.css?v=20261205r2">
+  <link rel="stylesheet" href="../casebook.css?v=20261205r6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,7 +50,6 @@
         <span>SeaMe 平台双闭环：C 端异步生成体验 + 透明代理成本归因</span>
         <span>基于维护规范提炼</span>
       </div>
-      <img class="case-cover" src="../assets/seame-workbench-cover.jpg" alt="SeaMe Studio 电商 AI 统一工作台视觉展示" width="1440" height="810" loading="lazy" decoding="async" style="border-radius: 0;">
       <ol class="case-flow">
         <li><strong>01 统一入口与身份</strong><span>门户 <code>:28084</code> 路径分发，自动注入 JWT 与 <code>client_id</code> 指纹</span></li>
         <li><strong>02 异步提交与 2s 轮询</strong><span><code>asyncio.create_task</code> 后台执行，Phase 1 先记 Pending 预估费用</span></li>
