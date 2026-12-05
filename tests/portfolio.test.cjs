@@ -72,11 +72,12 @@ test('the version page links the current homepage and a fixed archive commit', (
   assert.equal(fs.readdirSync(historyPath, { withFileTypes: true }).some(entry => entry.isDirectory()), false);
 });
 
-test('GradLoop leads the additional projects without removing any existing project', () => {
+test('All 8 projects are ranked by importance without removing any existing project', () => {
   const additionalProjects = launchesHtml.slice(launchesHtml.indexOf('id="work"'));
   const titles = Array.from(additionalProjects.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1]);
-  assert.deepEqual(titles.slice(0, 6), [
-    'GradLoop', 'MultiModal-QC', 'AIRI Memory Agent', 'MiniBox', 'Code Island', 'Image2 Local Studio',
+  assert.deepEqual(titles.slice(0, 8), [
+    'SeaMe AI 电商工具平台', '职航 CareerPilot', 'AIRI Memory Agent', 'GradLoop',
+    'MultiModal-QC', 'MiniBox', 'Code Island', 'Image2 Local Studio',
   ]);
   assert.match(launchesHtml + howIWorkHtml, /89\.02% Acc/);
   assert.match(howIWorkHtml, /测试集 n=173：Accuracy 89\.02%、F1 0\.893、ROUGE-L 0\.249/);
@@ -93,7 +94,7 @@ test('GradLoop distinguishes the public synthetic demo from the local model lab'
 
 test('case numbers remain consecutive and all local images exist', () => {
   const numbers = Array.from(launchesHtml.matchAll(/class="case-number [^"]+">(\d+)/g), (match) => match[1]);
-  assert.deepEqual(numbers, ['01', '02', '03', '04', '05', '06']);
+  assert.deepEqual(numbers, ['01', '02', '03', '04', '05', '06', '07', '08']);
   for (const pageText of [html, casebookHtml, launchesHtml, howIWorkHtml, aboutHtml]) {
     for (const [, filename] of pageText.matchAll(/<img[^>]+src="(assets\/[^\"]+)"/g)) {
       assert.ok(fs.existsSync(path.join(root, filename)), `Missing image: ${filename}`);

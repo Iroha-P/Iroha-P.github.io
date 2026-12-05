@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0414">
   <title>项目目录 All Launches | Wednesday / Iroha-P</title>
-  <meta name="description" content="Wednesday / Iroha-P 的全部 AI 产品与工程项目目录：GradLoop、MultiModal-QC、AIRI Memory Agent、MiniBox、Code Island、Image2 Local Studio。">
+  <meta name="description" content="Wednesday / Iroha-P 按重要程度排序的全部 8 大 AI 产品与工程项目：SeaMe、CareerPilot、AIRI、GradLoop、MultiModal-QC、MiniBox、Code Island、Image2 Local Studio。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="casebook.css?v=20261205r2">
+  <link rel="stylesheet" href="casebook.css?v=20261205r5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
   <div class="few-industry-select-wrap">
     <select id="few-global-select" class="few-industry-select" aria-label="跳转或筛选项目领域">
       <option value="all" selected>All Industries ▾</option>
-      <option value="featured">Featured Cases (SeaMe / CareerPilot)</option>
+      <option value="featured">精选核心案例（SeaMe / CareerPilot / AIRI）</option>
       <option value="agent">Agent &amp; RAG Systems</option>
       <option value="multimodal">Multimodal &amp; Voice Hardware</option>
       <option value="tooling">Developer &amp; Creative Tools</option>
@@ -60,16 +60,16 @@
 </div>
 
 <main>
-  <section class="wrap subpage-band">
-    <div>
-      <div class="eyebrow">02 / PROJECT DIRECTORY</div>
-      <h1><em class="art-serif">All Launches</em> 项目索引目录</h1>
-      <p class="subpage-band-lead">点击任意一行进入统一项目详情页，查看完整方案、取舍、在线演示与源码。</p>
-    </div>
-    <div class="subpage-crumb">
-      <a href="casebook.html">← 精选案例</a>
-      <span>·</span>
-      <a href="how-i-work.html">产品判断与开源 →</a>
+  <section class="wrap casebook-hero-band">
+    <span class="casebook-hero-kicker">✦ ALL LAUNCHES · 按项目含金量与业务重要程度排序（01 – 08）</span>
+    <h1>全部 <span class="hl-crystal">8 大 AI 产品与工程落地</span>项目索引。</h1>
+    <div class="casebook-hero-row">
+      <p class="casebook-hero-sub">从大厂平台实习、全球总决赛二等奖 Agent 竞赛到 C 端陪伴与多模态质检——点击任意一行平滑进入深度复盘页。</p>
+      <div class="subpage-crumb">
+        <a href="casebook.html">← 精选案例</a>
+        <span>·</span>
+        <a href="how-i-work.html">产品判断与开源 →</a>
+      </div>
     </div>
   </section>
 
@@ -78,15 +78,15 @@
       <div class="few-filter-group" role="group" aria-label="按项目领域筛选">
         <div class="few-industry-select-wrap">
           <select id="few-domain-select" class="few-industry-select" aria-label="选择项目领域">
-            <option value="all">All Domains</option>
-            <option value="agent">Agent &amp; RAG</option>
-            <option value="multimodal">Multimodal &amp; Voice</option>
-            <option value="tooling">Dev &amp; Creative Tools</option>
+            <option value="all">All Domains (8)</option>
+            <option value="agent">Agent &amp; Platform (4)</option>
+            <option value="multimodal">Multimodal &amp; Voice (2)</option>
+            <option value="tooling">Dev &amp; Creative Tools (2)</option>
           </select>
         </div>
         <div class="few-service-tabs">
           <button type="button" class="filter-pill is-active" data-filter="all">All</button>
-          <button type="button" class="filter-pill" data-filter="agent">Agent &amp; RAG</button>
+          <button type="button" class="filter-pill" data-filter="agent">Agent &amp; Platform</button>
           <button type="button" class="filter-pill" data-filter="multimodal">Multimodal &amp; Voice</button>
           <button type="button" class="filter-pill" data-filter="tooling">Dev &amp; Tools</button>
         </div>
@@ -101,14 +101,75 @@
     </div>
 
     <div id="projects" class="projects few-launches-list" role="tabpanel" aria-labelledby="pm-tab">
+      <!-- 01 SeaMe -->
+      <article class="project-card few-launch-row" data-category="agent" data-cursor-label="VIEW WORK">
+        <a class="project-media" href="cases/ecommerce-ai-tools.html" aria-label="查看 SeaMe AI 电商工具平台案例">
+          <img src="assets/seame-workbench-cover.jpg" alt="SeaMe AI 电商工具平台暗夜玻璃工作台封面" loading="lazy" decoding="async" width="1440" height="810">
+        </a>
+        <div class="few-row-main">
+          <div class="project-topline"><span class="case-number index">01</span><b>INTERNSHIP · AI PLATFORM &amp; BILLING</b></div>
+          <h3>SeaMe AI 电商工具平台</h3>
+          <p class="project-copy" data-product="海艺互娱实习：把 6 类工具收进统一三步工作台，用 880 行接入规范与两阶段计费让交付可控、成本可追溯。" data-engineering="单文件前端 + 12 端点 FastAPI 骨架、httpx 透明代理拦截 ContextVar、异步两阶段记账与重启自愈。">海艺互娱实习：把 6 类工具收进统一三步工作台，用 880 行接入规范与两阶段计费让交付可控、成本可追溯。</p>
+          <div class="tags"><span>Prompt-as-Spec</span><span>两阶段透明计费</span><span>6 类工具</span></div>
+          <div class="row-micro-links">
+            <a href="cases/ecommerce-ai-tools.html">完整产品复盘 →</a>
+            <a href="https://www.seame.ai/zh/" target="_blank" rel="noopener">SeaMe 官方市集 ↗</a>
+          </div>
+        </div>
+        <a class="few-row-arrow" href="cases/ecommerce-ai-tools.html" aria-label="打开 SeaMe 案例详情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <!-- 02 CareerPilot -->
+      <article class="project-card few-launch-row" data-category="agent" data-cursor-label="VIEW WORK">
+        <a class="project-media" href="cases/careerpilot.html" aria-label="查看职航 CareerPilot 案例">
+          <img src="assets/careerpilot-art-cover.svg" alt="职航 CareerPilot 艺术封面" loading="lazy" decoding="async" width="1200" height="750">
+        </a>
+        <div class="few-row-main">
+          <div class="project-topline"><span class="case-number index">02</span><b>TEAM LEAD · 星火杯全球总决赛二等奖</b></div>
+          <h3>职航 CareerPilot</h3>
+          <p class="project-copy" data-product="高风险求职训练 Agent：用真实履历证据约束与人工确认杜绝简历/面试幻觉，配合 20 条 Badcase 持续回归。" data-engineering="独立负责除评测外全部 Agent 状态流编排、规则边界切分与 20 条固定回归用例复测。">高风险求职训练 Agent：用真实履历证据约束与人工确认杜绝简历/面试幻觉，配合 20 条 Badcase 持续回归。</p>
+          <div class="tags"><span>Agent 编排</span><span>防幻觉规则门控</span><span>20 条回归集</span></div>
+          <div class="row-micro-links">
+            <a href="cases/careerpilot.html">完整产品复盘 →</a>
+            <a href="demo/gradloop/" target="_blank" rel="noopener">体验底座演示 ↗</a>
+          </div>
+        </div>
+        <a class="few-row-arrow" href="cases/careerpilot.html" aria-label="打开职航 CareerPilot 案例详情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <!-- 03 AIRI Memory Agent -->
+      <article class="project-card few-launch-row" data-category="agent" data-cursor-label="VIEW WORK">
+        <a class="project-media" href="cases/airi-memory.html" aria-label="查看 AIRI Memory Agent 案例">
+          <img src="assets/airi-gemma.png" alt="AIRI Memory Agent 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
+        </a>
+        <div class="few-row-main">
+          <div class="project-topline"><span class="case-number index">03</span><b>C-END AGENT · LONG-TERM MEMORY</b></div>
+          <h3>AIRI Memory Agent</h3>
+          <p class="project-copy" data-product="陪伴式 Agent 长期记忆治理：先审核、检查冲突，再写入，解耦事实与角色行为，根治长期对话出戏。" data-engineering="Gemma / Ollama 本地响应 + Review Workbench 冲突审核台 + LoRA 候选数据导出。">陪伴式 Agent 长期记忆治理：先审核、检查冲突，再写入，解耦事实与角色行为，根治长期对话出戏。</p>
+          <div class="tags"><span>Gemma / Ollama</span><span>冲突审核台</span><span>RAG 溯源</span></div>
+          <div class="row-micro-links">
+            <a href="cases/airi-memory.html">完整产品复盘 →</a>
+            <a href="https://iroha-p.github.io/airi-gemma/" target="_blank" rel="noopener">项目网站 ↗</a>
+          </div>
+        </div>
+        <a class="few-row-arrow" href="cases/airi-memory.html" aria-label="打开 AIRI Memory Agent 案例详情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+      </article>
+
+      <!-- 04 GradLoop -->
       <article class="project-card few-launch-row" data-category="agent" data-cursor-label="VIEW WORK">
         <a class="project-media" href="cases/gradloop.html" aria-label="查看 GradLoop 案例">
           <img src="assets/gradloop-public-qa.png" alt="GradLoop 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
         </a>
         <div class="few-row-main">
-          <div class="project-topline"><span class="case-number index">01</span><b>AGENT &amp; RAG</b></div>
+          <div class="project-topline"><span class="case-number index">04</span><b>AGENT &amp; EVIDENCE RAG</b></div>
           <h3>GradLoop</h3>
-          <p class="project-copy" data-product="证据约束的学习与面试训练 Agent：提问 → 查引用 → 练习批改 → 错题重答。" data-engineering="以可追溯检索连接问答、计划与复习；LangGraph 跨请求持久化与人工确认恢复。">证据约束的学习与面试训练 Agent：提问 → 查引用 → 练习批改 → 错题重答。</p>
+          <p class="project-copy" data-product="证据约束的学习与面试训练底座：提问 → 查引用 → 练习批改 → 错题重答，让每条回答可溯源。" data-engineering="LangGraph 跨请求持久化与人工确认恢复 + FastAPI / SSE + MiniCPM-o 4.5 昇腾对照实验。">证据约束的学习与面试训练底座：提问 → 查引用 → 练习批改 → 错题重答，让每条回答可溯源。</p>
           <div class="tags"><span>LangGraph</span><span>FastAPI / SSE</span><span>MiniCPM-o</span></div>
           <div class="row-micro-links">
             <a href="cases/gradloop.html">完整案例 →</a>
@@ -121,14 +182,15 @@
         </a>
       </article>
 
+      <!-- 05 MultiModal-QC -->
       <article class="project-card few-launch-row" data-category="multimodal" data-cursor-label="VIEW WORK">
         <a class="project-media" href="cases/multimodal-qc.html" aria-label="查看 MultiModal-QC 案例">
-          <img src="assets/multimodal-qc.png" alt="MultiModal-QC 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
+          <img src="assets/multimodal-qc-art-cover.svg" alt="MultiModal-QC 精密光学质检艺术封面" loading="lazy" decoding="async" width="1200" height="750">
         </a>
         <div class="few-row-main">
-          <div class="project-topline"><span class="case-number index">02</span><b>MULTIMODAL &amp; EVAL</b></div>
+          <div class="project-topline"><span class="case-number index">05</span><b>MULTIMODAL &amp; EVAL</b></div>
           <h3>MultiModal-QC</h3>
-          <p class="project-copy" data-product="工业多模态质检应用：在缺陷判断之外输出类型、位置、严重程度与处置建议。" data-engineering="MVTec-AD 1,725 条图文 QA + Qwen2-VL 4-bit QLoRA + 四阶段 Agent 复核。">工业多模态质检应用：在缺陷判断之外输出类型、位置、严重程度与处置建议。</p>
+          <p class="project-copy" data-product="工业多模态质检应用：在缺陷判断之外输出类型、位置、严重程度与处置建议，帮助产线快速决策。" data-engineering="MVTec-AD 1,725 条图文 QA + Qwen2-VL 4-bit QLoRA + 四阶段 Agent 复核（n=173 89.02% Acc）。">工业多模态质检应用：在缺陷判断之外输出类型、位置、严重程度与处置建议，帮助产线快速决策。</p>
           <div class="tags"><span>Qwen2-VL</span><span>4-bit QLoRA</span><span>89.02% Acc (n=173)</span></div>
         </div>
         <a class="few-row-arrow" href="cases/multimodal-qc.html" aria-label="打开 MultiModal-QC 案例详情">
@@ -136,44 +198,31 @@
         </a>
       </article>
 
-      <article class="project-card few-launch-row" data-category="agent" data-cursor-label="VIEW WORK">
-        <a class="project-media" href="cases/airi-memory.html" aria-label="查看 AIRI Memory Agent 案例">
-          <img src="assets/airi-gemma.png" alt="AIRI Memory Agent 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
-        </a>
-        <div class="few-row-main">
-          <div class="project-topline"><span class="case-number index">03</span><b>AGENT &amp; MEMORY</b></div>
-          <h3>AIRI Memory Agent</h3>
-          <p class="project-copy" data-product="陪伴式 Agent 长期记忆治理：先审核、检查冲突，再写入，解耦事实与角色行为。" data-engineering="Gemma / Ollama 本地响应 + Review Workbench 审核 + LoRA 候选数据导出。">陪伴式 Agent 长期记忆治理：先审核、检查冲突，再写入，解耦事实与角色行为。</p>
-          <div class="tags"><span>Gemma / Ollama</span><span>RAG</span><span>Review Workbench</span></div>
-        </div>
-        <a class="few-row-arrow" href="cases/airi-memory.html" aria-label="打开 AIRI Memory Agent 案例详情">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-        </a>
-      </article>
-
+      <!-- 06 MiniBox -->
       <article class="project-card few-launch-row" data-category="multimodal" data-cursor-label="VIEW WORK">
         <a class="project-media media-contain" href="cases/minibox.html" aria-label="查看 MiniBox 案例">
           <img src="assets/minibox.png" alt="MiniBox 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
         </a>
         <div class="few-row-main">
-          <div class="project-topline"><span class="case-number index">04</span><b>VOICE &amp; HARDWARE · COMMUNITY FEATURED</b></div>
+          <div class="project-topline"><span class="case-number index">06</span><b>VOICE &amp; HARDWARE · COMMUNITY FEATURED</b></div>
           <h3>MiniBox</h3>
-          <p class="project-copy" data-product="GPT-SoVITS 语音合成 + LLM 角色扮演 + ESP32 智能玩偶，获社区自发分享肯定。" data-engineering="PC 承载异步语音克隆与推理，端侧 ESP32-S3 专注低成本录音与流式播放。">GPT-SoVITS 语音合成 + LLM 角色扮演 + ESP32 智能玩偶，获社区自发分享肯定。</p>
-          <div class="tags"><span>GPT-SoVITS</span><span>ESP32-S3</span><span>Async TTS</span></div>
+          <p class="project-copy" data-product="GPT-SoVITS 语音合成 + LLM 角色扮演 + ESP32 智能玩偶，获开源社区自发邮件肯定与推荐。" data-engineering="PC 承载异步语音克隆与推理，端侧 ESP32-S3 专注低成本录音与流式播放。">GPT-SoVITS 语音合成 + LLM 角色扮演 + ESP32 智能玩偶，获开源社区自发邮件肯定与推荐。</p>
+          <div class="tags"><span>GPT-SoVITS</span><span>ESP32-S3</span><span>社区推荐</span></div>
         </div>
         <a class="few-row-arrow" href="cases/minibox.html" aria-label="打开 MiniBox 案例详情">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
         </a>
       </article>
 
+      <!-- 07 Code Island -->
       <article class="project-card few-launch-row" data-category="tooling" data-cursor-label="VIEW WORK">
         <a class="project-media" href="cases/code-island.html" aria-label="查看 Code Island 案例">
           <img src="assets/code-island.png" alt="Code Island 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
         </a>
         <div class="few-row-main">
-          <div class="project-topline"><span class="case-number index">05</span><b>DEVELOPER UX</b></div>
+          <div class="project-topline"><span class="case-number index">07</span><b>DEVELOPER UX</b></div>
           <h3>Code Island</h3>
-          <p class="project-copy" data-product="Windows AI Coding 动态岛：让多会话思考状态可见、高危权限审批可控。" data-engineering="WPF / .NET 8 + Hooks + Named Pipe 事件桥接，解耦编码助手与桌面 UI。">Windows AI Coding 动态岛：让多会话思考状态可见、高危权限审批可控。</p>
+          <p class="project-copy" data-product="Windows AI Coding 动态岛：让多会话思考状态一眼可见、高危权限审批安全可控。" data-engineering="WPF / .NET 8 + Hooks + Named Pipe 事件桥接，解耦编码助手与桌面 UI。">Windows AI Coding 动态岛：让多会话思考状态一眼可见、高危权限审批安全可控。</p>
           <div class="tags"><span>WPF / .NET 8</span><span>Hooks</span><span>Named Pipe</span></div>
         </div>
         <a class="few-row-arrow" href="cases/code-island.html" aria-label="打开 Code Island 案例详情">
@@ -181,14 +230,15 @@
         </a>
       </article>
 
+      <!-- 08 Image2 Local Studio -->
       <article class="project-card few-launch-row" data-category="tooling" data-cursor-label="VIEW WORK">
         <a class="project-media" href="cases/image-studio.html" aria-label="查看 Image2 Local Studio 案例">
           <img src="assets/image2-local-studio.png" alt="Image2 Local Studio 项目界面截图" loading="lazy" decoding="async" width="1000" height="650">
         </a>
         <div class="few-row-main">
-          <div class="project-topline"><span class="case-number index">06</span><b>CREATIVE WORKFLOW</b></div>
+          <div class="project-topline"><span class="case-number index">08</span><b>CREATIVE WORKFLOW</b></div>
           <h3>Image2 Local Studio</h3>
-          <p class="project-copy" data-product="把本地生图与可编辑 Prompt Skills 放进同一工作台，沉淀可复用创作经验。" data-engineering="Node.js 本地工作台整合 API 配置、4K 超分预览与图片墙历史资产管理。">把本地生图与可编辑 Prompt Skills 放进同一工作台，沉淀可复用创作经验。</p>
+          <p class="project-copy" data-product="把本地生图与可编辑 Prompt Skills 放进同一工作台，沉淀可复用创作经验与资产墙。" data-engineering="Node.js 本地工作台整合 API 配置、4K 超分预览与图片墙历史资产管理。">把本地生图与可编辑 Prompt Skills 放进同一工作台，沉淀可复用创作经验与资产墙。</p>
           <div class="tags"><span>Node.js</span><span>Prompt Skills</span><span>Local-first</span></div>
         </div>
         <a class="few-row-arrow" href="cases/image-studio.html" aria-label="打开 Image2 Local Studio 案例详情">
@@ -200,22 +250,45 @@
 
     <section class="few-next-launch" aria-label="前往产品判断" style="margin-top: 52px;">
       <span class="next-launch-eyebrow">Next Section · 下一专栏</span>
-      <a class="next-launch-title" href="how-i-work.html">How I Work · 产品判断与开源贡献 <span aria-hidden="true">→</span></a>
+      <a class="next-launch-title" href="how-i-work.html">How I Work · 产品判断与华为昇腾开源 <span aria-hidden="true">→</span></a>
       <p class="next-launch-sub">三大 AI 产品设计取舍与华为昇腾 RAGSDK 官方仓合入实践。</p>
     </section>
   </section>
 </main>
 
-<footer class="wrap">
-  <a href="index.html" class="footer-brand">W. / Iroha-P</a>
-  <span>All Launches · 项目目录</span>
-  <div class="footer-links">
-    <a href="casebook.html">精选案例</a>
-    <a href="about.html">关于我与仓库</a>
-    <a href="#">回到顶部 ↑</a>
+<section class="few-signature-footer" aria-label="页面底部联系与导航">
+  <div class="wrap">
+    <div class="few-marquee-banner" aria-hidden="true">
+      <div class="few-marquee-track">
+        <span>WE BUILD <em>reliable</em> AI PRODUCTS ·</span>
+        <span>AGENT · RAG · MULTIMODAL ·</span>
+        <span>WE BUILD <em>reliable</em> AI PRODUCTS ·</span>
+        <span>AGENT · RAG · MULTIMODAL ·</span>
+      </div>
+    </div>
+    <div class="few-light-footer-body">
+      <div>
+        <a class="few-hotpink-cta" href="https://github.com/Iroha-P" target="_blank" rel="noopener">GET IN TOUCH <span aria-hidden="true">👋 →</span></a>
+        <div class="few-light-socials">
+          <a href="index.html">首页</a>
+          <a href="casebook.html">精选案例</a>
+          <a href="how-i-work.html">产品判断与开源</a>
+          <a href="about.html">关于我</a>
+          <a href="history/">版本历史</a>
+        </div>
+        <p class="few-light-copy">© Wednesday / Iroha-P · AI 产品经理 · Agent 编排 · 大模型应用开发</p>
+      </div>
+      <div class="few-light-card">
+        <h3>深入了解我的 AI 产品决策方法论与昇腾开源合入？</h3>
+        <div class="few-light-card-bar">
+          <span>前往 How I Work · 产品判断与开源贡献</span>
+          <a class="few-light-go-btn" href="how-i-work.html" aria-label="前往产品判断与开源">→</a>
+        </div>
+      </div>
+    </div>
   </div>
-</footer>
+</section>
 
-<script src="portfolio.js?v=20261205r2" defer></script>
+<script src="portfolio.js?v=20261205r5" defer></script>
 </body>
 </html>

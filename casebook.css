@@ -4592,3 +4592,251 @@ small,
   .pm-point { grid-template-columns: 1fr; gap: 6px; }
   .crystal-loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* =========================================================================
+   ARTISTIC VISUAL UPGRADES:
+   1. AIRI-Matching Iconized 4-Node Crystal Loop & Natural Framing
+   2. Editorial Visual Banners for Strategy & Huawei Ascend RAGSDK (how-i-work.html)
+   3. Exact few.io Signature Marquee + Light Frosted-Gradient Footer (from user screenshot)
+   ========================================================================= */
+
+/* Natural un-clipped framing for AIRI's full character artwork in Casebook */
+.crystal-media-box.is-airi-art {
+  background: #ffffff;
+  border-color: rgba(125, 211, 252, 0.35);
+}
+.crystal-media-box.is-airi-art img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Colored vector icons inside 4-step crystal product loop (matching homepage AIRI panel) */
+.crystal-loop-step .step-icon {
+  width: 20px;
+  height: 20px;
+  margin-bottom: 6px;
+  display: block;
+}
+.crystal-loop-step.s0 .step-icon { color: #34d399; }
+.crystal-loop-step.s1 .step-icon { color: #818cf8; }
+.crystal-loop-step.s2 .step-icon { color: #c084fc; }
+.crystal-loop-step.s3 .step-icon { color: #f472b6; }
+
+/* Editorial Visual Feature Cards on how-i-work.html (Strategy + Ascend RAGSDK) */
+.visual-banner-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: 32px;
+  padding: 28px;
+  margin-bottom: 36px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(34, 22, 62, 0.84) 0%, rgba(14, 9, 28, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 22px 54px rgba(4, 2, 12, 0.48);
+}
+
+.visual-banner-media {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d0719;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.visual-banner-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.visual-banner-split:hover .visual-banner-media img {
+  transform: scale(1.03);
+}
+
+.visual-banner-copy h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.25;
+}
+
+.visual-banner-copy p {
+  margin: 0 0 18px;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: #d6cfe8;
+}
+
+/* Exact few.io Signature Bottom Section (Deep Cobalt-Violet Rounded Marquee + Light Mint-Lavender Footer) */
+.few-signature-footer {
+  margin-top: 76px;
+  padding: 0 0 42px;
+  background:
+    radial-gradient(ellipse 64% 58% at 14% 92%, rgba(94, 252, 232, 0.36) 0%, transparent 66%),
+    radial-gradient(ellipse 58% 58% at 96% 42%, rgba(192, 132, 252, 0.44) 0%, transparent 64%),
+    linear-gradient(180deg, #0c0414 0px, #0c0414 108px, #f4f2fa 108px, #f2f4fa 100%);
+  color: #0e071a;
+}
+
+.few-marquee-banner {
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 18% 85%, rgba(109, 40, 217, 0.85) 0%, transparent 56%),
+    radial-gradient(circle at 72% 24%, rgba(37, 99, 235, 0.92) 0%, transparent 58%),
+    linear-gradient(135deg, #1b0c3b 0%, #1d2b8a 52%, #311068 100%);
+  padding: clamp(28px, 4vw, 46px) 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(12, 4, 24, 0.34);
+}
+
+.few-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 38px;
+  animation: fewSignatureMarquee 24s linear infinite;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1.05;
+}
+
+.few-marquee-track em {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  color: #5efce8;
+  text-transform: none;
+}
+
+@keyframes fewSignatureMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.few-light-footer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 36px 56px;
+  padding: 52px 0 18px;
+}
+
+.few-hotpink-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ec1895 0%, #d91c84 100%);
+  color: #ffffff !important;
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 32px rgba(236, 24, 149, 0.28);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.few-hotpink-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(236, 24, 149, 0.4);
+}
+
+.few-light-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 26px;
+}
+
+.few-light-socials a {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2c1e4a;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(18, 9, 36, 0.06);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.few-light-socials a:hover {
+  background: rgba(124, 58, 237, 0.14);
+  color: #6d28d9;
+}
+
+.few-light-copy {
+  margin: 22px 0 0;
+  font-size: 12.5px;
+  color: rgba(18, 9, 36, 0.56);
+}
+
+.few-light-card {
+  padding: 28px 30px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(18, 9, 36, 0.12);
+  box-shadow: 0 16px 38px rgba(32, 18, 64, 0.08);
+}
+
+.few-light-card h3 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.45;
+  color: #140b24;
+}
+
+.few-light-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(139, 92, 246, 0.35);
+  background: #ffffff;
+}
+
+.few-light-card-bar span {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #5b5370;
+}
+
+.few-light-go-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff !important;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 220ms ease, background 220ms ease;
+}
+
+.few-light-go-btn:hover {
+  transform: translateX(3px);
+  background: #ec1895;
+}
+
+@media (max-width: 960px) {
+  .visual-banner-split,
+  .few-light-footer-body { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .few-marquee-track { animation: none !important; }
+}

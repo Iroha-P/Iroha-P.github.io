@@ -8,7 +8,7 @@
   <meta name="description" content="Wednesday / Iroha-P 的 AI 产品判断、评测基线与华为昇腾 RAGSDK 开源贡献记录。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="casebook.css?v=20261205r2">
+  <link rel="stylesheet" href="casebook.css?v=20261205r5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
   <div class="few-industry-select-wrap">
     <select id="few-global-select" class="few-industry-select" aria-label="跳转或筛选项目领域">
       <option value="all">All Industries ▾</option>
-      <option value="featured">Featured Cases (SeaMe / CareerPilot)</option>
+      <option value="featured">精选核心案例（SeaMe / CareerPilot / AIRI）</option>
       <option value="agent">Agent &amp; RAG Systems</option>
       <option value="multimodal">Multimodal &amp; Voice Hardware</option>
       <option value="tooling">Developer &amp; Creative Tools</option>
@@ -60,27 +60,33 @@
 </div>
 
 <main>
-  <section class="wrap subpage-band">
-    <div>
-      <div class="eyebrow">03 / PRINCIPLES &amp; OPEN SOURCE</div>
-      <h1><em class="art-serif">How I Work</em> 产品判断与开源贡献</h1>
-      <p class="subpage-band-lead">先用工程骨架降低使用与协作成本，再切分模型与规则边界，最后用固定评测基线验证真实效果。</p>
-    </div>
-    <div class="subpage-crumb">
-      <a href="launches.html">← 项目目录</a>
-      <span>·</span>
-      <a href="about.html">关于我与仓库 →</a>
+  <section class="wrap casebook-hero-band">
+    <span class="casebook-hero-kicker">✦ HOW I WORK · AI 产品方法论与昇腾开源反哺</span>
+    <h1>把策略想清楚，<br>用<span class="hl-crystal">产品边界与诚实基线</span>说话。</h1>
+    <div class="casebook-hero-row">
+      <p class="casebook-hero-sub">在做 AI 应用时，先用工程骨架降低使用与协作成本，再切分模型生成与规则边界，最后用固定基线验证真实效果。</p>
+      <div class="subpage-crumb">
+        <a href="launches.html">← 项目目录</a>
+        <span>·</span>
+        <a href="about.html">关于我与仓库 →</a>
+      </div>
     </div>
   </section>
 
-  <section class="approach" id="approach" style="padding-top: 40px;">
+  <section class="approach" id="approach" style="padding-top: 36px; background: transparent; border-top: 0;">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">PRODUCT PRINCIPLES</div>
-          <h2>把策略想清楚，用基线说话。</h2>
+      <div class="visual-banner-split">
+        <div class="visual-banner-media">
+          <img src="assets/product-strategy-cover.jpg" alt="三层水晶棱镜抽象艺术图：问题收窄、边界门控与基线验证" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
+        <div class="visual-banner-copy">
+          <div class="eyebrow">01 / PRODUCT STRATEGY PRISM</div>
+          <h2>三道「水晶棱镜」过滤掉 AI 产品的不可控风险</h2>
+          <p>通用大模型本身是发散的概率引擎。优秀 AI 产品经理的核心价值，是搭建三道折射过滤层：<strong>第一道收窄场景骨架，第二道用确定性规则兜底，第三道用固定评测集诚实验证真伪提升</strong>。</p>
+          <a class="button primary" href="casebook.html">去精选案例看落地 →</a>
         </div>
       </div>
+
       <div class="decision-accordion">
         <details class="decision-item" open>
           <summary><span class="number">01</span><div class="decision-title"><h3>先收窄问题，用统一骨架降低使用与协作成本</h3></div><span class="few-toggle-circle" aria-hidden="true"></span></summary>
@@ -105,12 +111,18 @@
   </section>
 
   <section class="wrap contributions" id="contributions" aria-labelledby="contribution-title" style="padding-top: 64px;">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">OPEN SOURCE</div>
-        <h2 id="contribution-title">开源贡献 · 华为昇腾 RAGSDK</h2>
+    <div class="visual-banner-split">
+      <div class="visual-banner-copy">
+        <div class="eyebrow">02 / HUAWEI ASCEND ECOSYSTEM</div>
+        <h2 id="contribution-title">华为昇腾 RAGSDK 官方仓库开源贡献</h2>
+        <p>不仅停留在个人玩具 Demo——将真实教学问答场景的公式清洗、向量召回、精排与昇腾 910B3 端到端验证提炼为工业级范例，直接反哺华为昇腾官方 RAGSDK 上游仓库。</p>
+        <div class="tags"><span>Ascend / RAGSDK</span><span>PR #130 已合入主干</span><span>昇腾 910B3 21 项单测</span></div>
+      </div>
+      <div class="visual-banner-media">
+        <img src="assets/ascend-ragsdk-cover.jpg" alt="华为昇腾 RAGSDK 知识检索引擎艺术视觉封面" width="1440" height="810" loading="lazy" decoding="async">
       </div>
     </div>
+
     <div class="contribution-grid">
       <article class="contribution-card">
         <div class="contribution-top"><span>Ascend / RAGSDK · PR #130</span><b class="pr-status merged">已合并</b></div>
@@ -134,16 +146,39 @@
   </section>
 </main>
 
-<footer class="wrap">
-  <a href="index.html" class="footer-brand">W. / Iroha-P</a>
-  <span>How I Work · 产品判断与开源</span>
-  <div class="footer-links">
-    <a href="launches.html">项目目录</a>
-    <a href="about.html">关于我与仓库</a>
-    <a href="#">回到顶部 ↑</a>
+<section class="few-signature-footer" aria-label="页面底部联系与导航">
+  <div class="wrap">
+    <div class="few-marquee-banner" aria-hidden="true">
+      <div class="few-marquee-track">
+        <span>WE BUILD <em>reliable</em> AI PRODUCTS ·</span>
+        <span>AGENT · RAG · MULTIMODAL ·</span>
+        <span>WE BUILD <em>reliable</em> AI PRODUCTS ·</span>
+        <span>AGENT · RAG · MULTIMODAL ·</span>
+      </div>
+    </div>
+    <div class="few-light-footer-body">
+      <div>
+        <a class="few-hotpink-cta" href="https://github.com/Iroha-P" target="_blank" rel="noopener">GET IN TOUCH <span aria-hidden="true">👋 →</span></a>
+        <div class="few-light-socials">
+          <a href="index.html">首页</a>
+          <a href="casebook.html">精选案例</a>
+          <a href="launches.html">项目目录</a>
+          <a href="about.html">关于我</a>
+          <a href="history/">版本历史</a>
+        </div>
+        <p class="few-light-copy">© Wednesday / Iroha-P · AI 产品经理 · Agent 编排 · 大模型应用开发</p>
+      </div>
+      <div class="few-light-card">
+        <h3>查看完整个人能力栈与全部公开 GitHub 仓库索引？</h3>
+        <div class="few-light-card-bar">
+          <span>前往 About Me · 关于我与仓库</span>
+          <a class="few-light-go-btn" href="about.html" aria-label="前往关于我">→</a>
+        </div>
+      </div>
+    </div>
   </div>
-</footer>
+</section>
 
-<script src="portfolio.js?v=20261205r2" defer></script>
+<script src="portfolio.js?v=20261205r5" defer></script>
 </body>
 </html>
