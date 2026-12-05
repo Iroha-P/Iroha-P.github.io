@@ -483,13 +483,13 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealObs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           entry.target.classList.add('is-revealed');
           revealObs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
   );
   revealCandidates.forEach((el) => revealObs.observe(el));
 } else {
