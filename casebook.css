@@ -4173,3 +4173,426 @@ small,
   .home-dir-num { display: none; }
   .case-facts-4 { grid-template-columns: 1fr; }
 }
+
+
+/* =========================================================================
+   CRYSTAL GLASS CASEBOOK SYSTEM (Unified AIRI-inspired Frosted Crystal Panels
+   + High-Contrast PM-Oriented Headings & 3-Step Product Thinking Cards)
+   ========================================================================= */
+
+/* High-impact HR & Interviewer Friendly Casebook Hero */
+.casebook-hero-band {
+  position: relative;
+  padding: 48px 0 36px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.casebook-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(2, 195, 157, 0.2), rgba(139, 92, 246, 0.22));
+  border: 1px solid rgba(2, 195, 157, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 20px rgba(2, 195, 157, 0.14);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #7dfce0;
+}
+
+.casebook-hero-band h1 {
+  margin: 18px 0 0;
+  max-width: 24ch;
+  font-size: clamp(32px, 4.3vw, 54px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(139, 92, 246, 0.28);
+}
+
+.casebook-hero-band h1 .hl-crystal {
+  background: linear-gradient(95deg, #5efce8 0%, #93c5fd 52%, #d8b4fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.casebook-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 36px;
+  margin-top: 16px;
+}
+
+.casebook-hero-sub {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #d4cde6;
+}
+
+/* Crystal Evidence Strip (Unified Specular Glass) */
+.crystal-evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.crystal-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(20, 12, 38, 0.62) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.crystal-stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 252, 232, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 16px 36px rgba(2, 195, 157, 0.15);
+}
+
+.crystal-stat .stat-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5efce8;
+  letter-spacing: 0.04em;
+}
+
+.crystal-stat strong {
+  font-size: clamp(21px, 2.2vw, 27px);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.crystal-stat small {
+  font-size: 12.5px;
+  color: #c8c0dc;
+}
+
+/* Unified Crystal Frosted-Glass Featured Case Showcase (SeaMe / CareerPilot / AIRI) */
+.crystal-case-list {
+  display: grid;
+  gap: 34px;
+}
+
+.crystal-case {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(32, 20, 58, 0.72) 0%, rgba(15, 9, 28, 0.86) 100%);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 24px 60px rgba(4, 2, 12, 0.52);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 300ms ease;
+}
+
+.crystal-case::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    radial-gradient(circle at 12% 14%, var(--case-glow-a, rgba(139, 92, 246, 0.22)) 0%, transparent 48%),
+    radial-gradient(circle at 88% 84%, var(--case-glow-b, rgba(2, 195, 157, 0.18)) 0%, transparent 48%);
+}
+
+.crystal-case:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 30px 72px rgba(4, 2, 12, 0.62);
+}
+
+.crystal-case.theme-seame {
+  --case-glow-a: rgba(99, 102, 241, 0.28);
+  --case-glow-b: rgba(168, 85, 247, 0.22);
+  --case-accent: #a5b4fc;
+}
+
+.crystal-case.theme-career {
+  --case-glow-a: rgba(2, 195, 157, 0.25);
+  --case-glow-b: rgba(56, 189, 248, 0.22);
+  --case-accent: #5efce8;
+}
+
+.crystal-case.theme-airi {
+  --case-glow-a: rgba(56, 189, 248, 0.25);
+  --case-glow-b: rgba(168, 85, 247, 0.24);
+  --case-accent: #7dd3fc;
+}
+
+.crystal-case-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.055);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.crystal-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.crystal-role-badge i {
+  font-style: normal;
+  color: var(--case-accent, #5efce8);
+}
+
+.crystal-outcome-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--case-accent, #5efce8);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(2, 195, 157, 0.12);
+  border: 1px solid rgba(2, 195, 157, 0.3);
+}
+
+.crystal-case-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+}
+
+.crystal-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 3.2vw, 42px);
+}
+
+.crystal-copy h3 {
+  margin: 0;
+  font-size: clamp(26px, 2.9vw, 38px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.14);
+}
+
+.crystal-thesis {
+  margin: 12px 0 20px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--case-accent, #7dfce0);
+}
+
+/* Product Manager 3-Step Thinking Cards (Why / Trade-off / Impact) */
+.pm-thinking-stack {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.pm-point {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pm-point-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pm-point-tag.why {
+  background: rgba(244, 114, 182, 0.18);
+  color: #f9a8d4;
+  border: 1px solid rgba(244, 114, 182, 0.32);
+}
+
+.pm-point-tag.how {
+  background: rgba(139, 92, 246, 0.24);
+  color: #ddd6fe;
+  border: 1px solid rgba(167, 139, 250, 0.38);
+}
+
+.pm-point-tag.impact {
+  background: rgba(2, 195, 157, 0.2);
+  color: #5efce8;
+  border: 1px solid rgba(2, 195, 157, 0.36);
+}
+
+.pm-point p {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.7;
+  color: #e4dff2;
+}
+
+.pm-point strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Right Visual Stage — AIRI-Style Crystal Visual Frame + Frosted Loop Panel */
+.crystal-visual-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(20px, 2.5vw, 30px);
+  background: rgba(10, 5, 20, 0.45);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.crystal-media-box {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0f081e;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+.crystal-media-box img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.crystal-case:hover .crystal-media-box img {
+  transform: scale(1.03);
+}
+
+.crystal-loop-panel {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(22, 14, 42, 0.78) 100%);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.crystal-loop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.crystal-loop-head strong {
+  font-size: 12.5px;
+  font-weight: 750;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.crystal-loop-head small {
+  font-size: 11px;
+  color: var(--case-accent, #5efce8);
+  font-weight: 600;
+}
+
+.crystal-loop-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.crystal-loop-step {
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.crystal-loop-step span {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--case-accent, #5efce8);
+  letter-spacing: 0.08em;
+  margin-bottom: 3px;
+}
+
+.crystal-loop-step b {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.crystal-loop-step small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #bcb4d1;
+  line-height: 1.4;
+}
+
+@media (max-width: 1020px) {
+  .crystal-evidence-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crystal-case-grid { grid-template-columns: 1fr; }
+  .crystal-visual-stage { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+}
+
+@media (max-width: 640px) {
+  .crystal-evidence-strip { grid-template-columns: 1fr; }
+  .crystal-case-bar { padding: 12px 18px; }
+  .crystal-copy { padding: 22px 18px; }
+  .pm-point { grid-template-columns: 1fr; gap: 6px; }
+  .crystal-loop-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0414">
   <title>精选案例 Casebook | Wednesday / Iroha-P</title>
-  <meta name="description" content="Wednesday / Iroha-P 精选产品案例：SeaMe AI 电商工具平台实习规范与职航 CareerPilot Agent 编排及回归评测。">
+  <meta name="description" content="Wednesday / Iroha-P 三大精选 AI 产品案例：SeaMe AI 电商工具平台、职航 CareerPilot 与 AIRI 长期记忆陪伴 Agent，按用户痛点、产品取舍与验证口径展开。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="casebook.css?v=20261205r2">
+  <link rel="stylesheet" href="casebook.css?v=20261205r3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -42,8 +42,8 @@
 <div class="few-subnav-bar wrap" role="navigation" aria-label="悬浮筛选与页面快捷导航">
   <div class="few-industry-select-wrap">
     <select id="few-global-select" class="few-industry-select" aria-label="跳转或筛选项目领域">
-      <option value="featured" selected>Featured Cases (SeaMe / CareerPilot)</option>
-      <option value="all">All Industries ▾</option>
+      <option value="featured" selected>精选核心案例（SeaMe / CareerPilot / AIRI）</option>
+      <option value="all">全部项目领域 ▾</option>
       <option value="agent">Agent &amp; RAG Systems</option>
       <option value="multimodal">Multimodal &amp; Voice Hardware</option>
       <option value="tooling">Developer &amp; Creative Tools</option>
@@ -60,106 +60,245 @@
 </div>
 
 <main>
-  <section class="wrap subpage-band">
-    <div>
-      <div class="eyebrow">01 / FEATURED PRODUCT CASES</div>
-      <h1><em class="art-serif">Selected Launches</em> 精选产品案例</h1>
-      <p class="subpage-band-lead">聚焦海艺互娱平台规范实习与星火杯二等奖 Agent 编排实践，点击进入完整详情页。</p>
-    </div>
-    <div class="subpage-crumb">
-      <a href="index.html">← 返回首页</a>
-      <span>·</span>
-      <a href="launches.html">查看全部 6 个项目 →</a>
+  <section class="wrap casebook-hero-band">
+    <span class="casebook-hero-kicker">✦ AI 产品经理核心作品 · 3 个完整业务闭环</span>
+    <h1>不止跑通模型，更把 AI 做成<span class="hl-crystal">好用、可控、算得清账</span>的产品。</h1>
+    <div class="casebook-hero-row">
+      <p class="casebook-hero-sub">每个案例均按「用户痛点 → 产品取舍 → 验证口径」拆解：覆盖 B/C 端 AI 平台治理（SeaMe）、高风险求职 Agent（CareerPilot）与 C 端长期记忆陪伴（AIRI）。</p>
+      <div class="subpage-crumb">
+        <a href="index.html">← 返回首页</a>
+        <span>·</span>
+        <a href="launches.html">浏览全部 6 个项目 →</a>
+      </div>
     </div>
   </section>
 
   <section id="featured" class="wrap featured-work" style="margin-top: 0; padding-top: 0; border-top: 0;">
-    <div class="evidence-strip" aria-label="核心能力与验证证据速览">
-      <a class="evidence-stat" href="cases/ecommerce-ai-tools.html">
-        <span class="stat-kicker">海艺互娱实习</span>
-        <strong>6 类 / 880 行</strong>
-        <small>SeaMe 统一接入规范</small>
+    <div class="crystal-evidence-strip" aria-label="核心交付与验证口径速览">
+      <a class="crystal-stat" href="#commerce-case">
+        <span class="stat-kicker">海艺互娱实习 · 平台治理</span>
+        <strong>6 类工具 / 880 行</strong>
+        <small>把接入规范产品化 + 透明成本归因</small>
       </a>
-      <a class="evidence-stat" href="cases/careerpilot.html">
-        <span class="stat-kicker">团队负责人 · Agent 编排</span>
+      <a class="crystal-stat" href="#career-case">
+        <span class="stat-kicker">团队负责人 · 求职 Agent</span>
         <strong>20 条回归用例</strong>
-        <small>星火杯全球总决赛二等奖</small>
+        <small>星火杯全球总决赛二等奖 · 防幻觉闭环</small>
       </a>
-      <a class="evidence-stat" href="how-i-work.html#contributions">
-        <span class="stat-kicker">华为昇腾生态</span>
-        <strong>PR #130 已合并</strong>
-        <small>RAGSDK 官方仓库合入</small>
+      <a class="crystal-stat" href="#airi-case">
+        <span class="stat-kicker">独立产品 · 情感陪伴</span>
+        <strong>事实与人设解耦</strong>
+        <small>AIRI 长期记忆冲突审核台 · 本地可追溯</small>
       </a>
-      <a class="evidence-stat" href="cases/multimodal-qc.html">
-        <span class="stat-kicker">离线评测基线</span>
-        <strong>89.02% Acc</strong>
-        <small>MultiModal-QC n=173</small>
+      <a class="crystal-stat" href="how-i-work.html#contributions">
+        <span class="stat-kicker">上游生态 · 开源基线</span>
+        <strong>PR #130 · 89.02%</strong>
+        <small>华为昇腾 RAGSDK 合入 &amp; n=173 评测</small>
       </a>
     </div>
 
-    <div class="featured-list">
-      <article id="commerce-case" class="featured-case" data-cursor-label="VIEW CASE">
-        <div class="case-folder-bar">
-          <span class="folder-tab">CASE 01 · INTERNSHIP / AI PLATFORM</span>
-          <span class="folder-meta">海艺互娱 · 大模型应用开发工程师</span>
+    <div class="crystal-case-list">
+      <!-- CASE 01: SeaMe AI 电商工具平台 -->
+      <article id="commerce-case" class="crystal-case theme-seame" data-cursor-label="VIEW CASE">
+        <div class="crystal-case-bar">
+          <span class="crystal-role-badge"><i>01</i> 海艺互娱实习 · B/C 端 AI 平台治理</span>
+          <span class="crystal-outcome-pill">6 类生成工具统一上线 · 两阶段透明计费</span>
         </div>
-        <div class="featured-case-grid">
-          <div class="featured-copy">
-            <p class="featured-context">实习经历 <span>平台规范 · 透明计费归因</span></p>
+        <div class="crystal-case-grid">
+          <div class="crystal-copy">
             <h3>SeaMe AI <span class="nowrap">电商工具平台</span></h3>
-            <p class="featured-summary">把 6 大类生成工具收进统一三步工作台，用 880 行可执行接入 Prompt 与两阶段透明计费让交付合规、成本可追溯。</p>
-            <div class="tags"><span>Prompt-as-Spec</span><span>异步自愈</span><span>两阶段计费</span></div>
+            <p class="crystal-thesis">把“没人看的接入文档”产品化为可执行规范，解决多工具体验割裂与算力成本黑盒。</p>
+
+            <div class="pm-thinking-stack">
+              <div class="pm-point">
+                <span class="pm-point-tag why">用户痛点</span>
+                <p>电商团队高频切换商品图、短视频与智能体；每款工具界面各异、刷新就丢图，长耗时视频生成卡死无提示，平台还算不清<strong>谁在哪个模型烧了多少预算</strong>。</p>
+              </div>
+              <div class="pm-point">
+                <span class="pm-point-tag how">产品取舍</span>
+                <p><strong>放弃纯文档约束与手动埋点：</strong>用 880 行可执行接入 Prompt 强制统一「三步工作台 + 12h 会话恢复 + 重启自愈」；将计费归因下沉到基础设施透明代理，异步任务先记预估再按终态实付覆盖。</p>
+              </div>
+              <div class="pm-point">
+                <span class="pm-point-tag impact">交付与口径</span>
+                <p>覆盖 6 大类工具 7 项上线核验；业务侧建议追踪「首份可用素材耗时」与「单份采纳素材模型成本」衡量真实 ROI（非公开营收数据）。</p>
+              </div>
+            </div>
+
             <div class="featured-actions">
-              <a class="button primary" href="cases/ecommerce-ai-tools.html">阅读完整案例 <span aria-hidden="true">→</span></a>
-              <a class="text-link" href="https://www.seame.ai/zh/" target="_blank" rel="noopener">访问 SeaMe 市集 <span aria-hidden="true">↗</span></a>
+              <a class="button primary" href="cases/ecommerce-ai-tools.html">阅读完整产品复盘 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="https://www.seame.ai/zh/" target="_blank" rel="noopener">访问 SeaMe 官方市集 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <figure class="featured-visual commerce-visual">
-            <div class="commerce-board">
-              <div class="commerce-board-header">
-                <span>SeaMe 统一工作台 (:28084)</span>
-                <span class="board-badge">6 类工具</span>
+
+          <div class="crystal-visual-stage">
+            <div class="crystal-media-box">
+              <img src="assets/seame-workbench-cover.jpg" alt="SeaMe Studio 暗夜水晶毛玻璃风格电商 AI 统一工作台界面概念展示" width="1440" height="810" loading="lazy" decoding="async">
+            </div>
+            <div class="crystal-loop-panel" aria-label="SeaMe 平台产品闭环">
+              <div class="crystal-loop-head">
+                <strong>SeaMe 统一工作台产品闭环</strong>
+                <small>用户体验 × 成本治理</small>
               </div>
-              <div class="commerce-board-body">
-                <div class="sample-product" aria-hidden="true">
-                  <span class="sample-tag">统一面板</span>
-                  <i></i>
-                  <small>12h Session</small>
+              <div class="crystal-loop-steps">
+                <div class="crystal-loop-step">
+                  <span>STEP 01</span>
+                  <b>统一三步心智</b>
+                  <small>6 类工具共用交互骨架</small>
                 </div>
-                <ol class="commerce-states">
-                  <li><strong>① 统一接入骨架</strong><small>5 字段 Prompt → 12 端点</small></li>
-                  <li><strong>② 透明代理归因</strong><small>httpx 拦截 + ContextVar</small></li>
-                  <li><strong>③ 两阶段计费</strong><small>Pending 预估 → 终态实付</small></li>
-                </ol>
+                <div class="crystal-loop-step">
+                  <span>STEP 02</span>
+                  <b>异步状态可见</b>
+                  <small>2s 轮询 + 12h 产物找回</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 03</span>
+                  <b>异常自动自愈</b>
+                  <small>重启清理残留假卡死</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 04</span>
+                  <b>两阶段透明计费</b>
+                  <small>预估锁单 → 终态实付</small>
+                </div>
               </div>
             </div>
-          </figure>
+          </div>
         </div>
       </article>
 
-      <article id="career-case" class="featured-case career-case" data-cursor-label="VIEW CASE">
-        <div class="case-folder-bar">
-          <span class="folder-tab">CASE 02 · TEAM LEAD / AGENT &amp; EVAL</span>
-          <span class="folder-meta">星火杯全球总决赛二等奖 · 负责除评测外全部 Agent 编排</span>
+      <!-- CASE 02: 职航 CareerPilot -->
+      <article id="career-case" class="crystal-case theme-career" data-cursor-label="VIEW CASE">
+        <div class="crystal-case-bar">
+          <span class="crystal-role-badge"><i>02</i> 团队负责人 · 高风险求职训练 Agent</span>
+          <span class="crystal-outcome-pill">星火杯全球总决赛二等奖 · 20 条固定回归集</span>
         </div>
-        <div class="featured-case-grid">
-          <div class="featured-copy">
-            <p class="featured-context">竞赛负责人 <span>Agent 状态流 · Badcase 回归</span></p>
+        <div class="crystal-case-grid">
+          <div class="crystal-copy">
             <h3>职航 CareerPilot</h3>
-            <p class="featured-summary">围绕真实经历证据的求职训练 Agent。独立完成全部 Agent 编排，切分 LLM 与规则边界，配合 20 条固定用例回归复测。</p>
-            <div class="tags"><span>Agent 编排</span><span>防幻觉约束</span><span>20 条回归集</span></div>
+            <p class="crystal-thesis">在简历改写与模拟面试这类高风险场景里，宁可让模型少说，也不允许无依据发挥。</p>
+
+            <div class="pm-thinking-stack">
+              <div class="pm-point">
+                <span class="pm-point-tag why">用户痛点</span>
+                <p>求职者用通用模型改简历、练面试时，AI 极易编造虚假项目或输出套话，真实面试被追问立刻露馅，且单次对话无法形成持续纠错闭环。</p>
+              </div>
+              <div class="pm-point">
+                <span class="pm-point-tag how">产品取舍</span>
+                <p><strong>切分「模型生成」与「确定性规则」边界：</strong>严禁无来源扩写，关键改写强制经人工确认再落盘；优先跑通纯文本证据闭环验证效果，克制前期盲目堆砌多模态。</p>
+              </div>
+              <div class="pm-point">
+                <span class="pm-point-tag impact">交付与口径</span>
+                <p>独立负责除评测外全部 Agent 状态流编排，沉淀 20 条典型 Badcase 固定回归集持续复测，获星火杯全球总决赛二等奖。</p>
+              </div>
+            </div>
+
             <div class="featured-actions">
-              <a class="button primary" href="cases/careerpilot.html">阅读完整案例 <span aria-hidden="true">→</span></a>
-              <a class="text-link" href="demo/gradloop/" target="_blank" rel="noopener">体验底座演示 <span aria-hidden="true">↗</span></a>
+              <a class="button primary" href="cases/careerpilot.html">阅读完整产品复盘 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="demo/gradloop/" target="_blank" rel="noopener">体验底座公开演示 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <figure class="featured-visual career-visual">
-            <div class="visual-window-bar">
-              <span>GradLoop 检索底座 · CareerPilot 构建于此</span>
-              <span>合成语料</span>
+
+          <div class="crystal-visual-stage">
+            <div class="crystal-media-box">
+              <img src="assets/gradloop-public-qa.png" alt="GradLoop 证据检索底座公开演示界面（CareerPilot 构建于此）" width="1440" height="1024" loading="lazy" decoding="async">
             </div>
-            <img src="assets/gradloop-public-qa.png" alt="GradLoop 底座展示问答和资料来源的公开演示界面" width="1440" height="1024" loading="lazy" decoding="async">
-          </figure>
+            <div class="crystal-loop-panel" aria-label="CareerPilot 防幻觉产品闭环">
+              <div class="crystal-loop-head">
+                <strong>CareerPilot 证据约束产品闭环</strong>
+                <small>防幻觉 × 可控演练</small>
+              </div>
+              <div class="crystal-loop-steps">
+                <div class="crystal-loop-step">
+                  <span>STEP 01</span>
+                  <b>锚定真实履历</b>
+                  <small>所有提问绑定原句出处</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 02</span>
+                  <b>规则门控拦截</b>
+                  <small>禁止模型凭空编造经历</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 03</span>
+                  <b>人工确认流转</b>
+                  <small>关键修改由用户拍板</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 04</span>
+                  <b>Badcase 回归</b>
+                  <small>20 例固定集验证迭代</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CASE 03: AIRI Memory Agent -->
+      <article id="airi-case" class="crystal-case theme-airi" data-cursor-label="VIEW CASE">
+        <div class="crystal-case-bar">
+          <span class="crystal-role-badge"><i>03</i> 独立产品与核心开发 · C 端长期记忆陪伴 Agent</span>
+          <span class="crystal-outcome-pill">冲突审核台治理 · 事实记忆与角色人设解耦</span>
+        </div>
+        <div class="crystal-case-grid">
+          <div class="crystal-copy">
+            <h3>AIRI Memory Agent</h3>
+            <p class="crystal-thesis">让陪伴交互既有温度又有依据：先审阅冲突再写入长期记忆，根治 AI 越聊越出戏。</p>
+
+            <div class="pm-thinking-stack">
+              <div class="pm-point">
+                <span class="pm-point-tag why">用户痛点</span>
+                <p>陪伴类 Agent 短期聊得自然，时间一长就会忘记用户偏好或前后矛盾；若直接把全部聊天记录硬塞上下文，不仅成本飙升，还会让模型幻觉污染长期人设。</p>
+              </div>
+              <div class="pm-point">
+                <span class="pm-point-tag how">产品取舍</span>
+                <p><strong>解耦「可核实事实」与「角色语气」：</strong>设计独立冲突审核台（Review Workbench），候选记忆必须经过冲突比对与人工/规则确认才能入库，杜绝脏数据写死。</p>
+              </div>
+              <div class="pm-point">
+                <span class="pm-point-tag impact">交付与口径</span>
+                <p>跑通本地 Gemma / Ollama 对话、事实提取、冲突审核与可追溯 RAG 召回全链路，支持导出高质量候选样本用于后续 LoRA 微调。</p>
+              </div>
+            </div>
+
+            <div class="featured-actions">
+              <a class="button primary" href="cases/airi-memory.html">阅读完整产品复盘 <span aria-hidden="true">→</span></a>
+              <a class="text-link" href="https://iroha-p.github.io/airi-gemma/" target="_blank" rel="noopener">访问 AIRI 项目网站 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="crystal-visual-stage">
+            <div class="crystal-media-box">
+              <img src="assets/hero-airi-character-original.png" alt="AIRI 长期记忆陪伴 Agent 视觉形象展示" width="1000" height="650" loading="lazy" decoding="async">
+            </div>
+            <div class="crystal-loop-panel" aria-label="AIRI 长期记忆治理产品闭环">
+              <div class="crystal-loop-head">
+                <strong>AIRI 长期记忆治理产品闭环</strong>
+                <small>温度体验 × 记忆可追溯</small>
+              </div>
+              <div class="crystal-loop-steps">
+                <div class="crystal-loop-step">
+                  <span>STEP 01</span>
+                  <b>日常陪伴对话</b>
+                  <small>本地低延迟自然交互</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 02</span>
+                  <b>候选事实抽取</b>
+                  <small>分离客观事实与语气</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 03</span>
+                  <b>冲突审核台</b>
+                  <small>拦截矛盾与幻觉写入</small>
+                </div>
+                <div class="crystal-loop-step">
+                  <span>STEP 04</span>
+                  <b>可追溯记忆库</b>
+                  <small>按证据召回持续演化</small>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
     </div>
@@ -182,6 +321,6 @@
   </div>
 </footer>
 
-<script src="portfolio.js?v=20261205r2" defer></script>
+<script src="portfolio.js?v=20261205r3" defer></script>
 </body>
 </html>
