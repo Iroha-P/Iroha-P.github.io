@@ -3,112 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#08030f">
+  <meta name="theme-color" content="#0c0414">
   <title>产品判断与开源贡献 How I Work | Wednesday / Iroha-P</title>
-  <meta name="description" content="Wednesday / Iroha-P 的 AI 产品方法论与华为昇腾 RAGSDK 开源贡献记录。">
+  <meta name="description" content="Wednesday / Iroha-P 的 AI 产品判断、评测基线与华为昇腾 RAGSDK 开源贡献记录。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
-  <link rel="stylesheet" href="few.css?v=20261205">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="casebook.css?v=20261205r2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>.few-menu-overlay:not(.is-open){position:fixed;visibility:hidden}</style>
 </head>
 <body>
-<a class="skip" href="#principles-stage">跳到产品判断</a>
+<a class="skip" href="#approach">跳到产品判断</a>
+<div class="few-page-curtain" aria-hidden="true"><span class="curtain-logo">Wednesday</span></div>
+<div class="few-ambient-canvas" aria-hidden="true">
+  <span class="ambient-blob blob-purple"></span>
+  <span class="ambient-blob blob-mint"></span>
+  <span class="ambient-blob blob-magenta"></span>
+</div>
 
 <header class="few-glass-header">
   <a class="brand" href="index.html">
-    <em class="brand-signature">Wednesday</em>
-    <span class="brand-sub">How I Work</span>
+    <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/247766815?v=4" alt="Iroha-P 头像" width="44" height="44">
+    <span class="brand-text">
+      <em class="brand-signature" aria-hidden="true">Wednesday</em>
+      <span class="brand-name">Iroha-P · How I Work</span>
+    </span>
   </a>
-  <nav class="few-top-nav" aria-label="主导航">
-    <a href="index.html" data-nav="index">首页</a>
-    <a href="casebook.html" data-nav="casebook">精选案例</a>
-    <a href="launches.html" data-nav="launches">项目目录</a>
-    <a href="how-i-work.html" data-nav="how-i-work" class="is-current" aria-current="page">产品判断</a>
-    <a href="about.html" data-nav="about">关于我</a>
-  </nav>
   <div class="few-header-actions">
-    <a class="few-launches-quick" href="launches.html"><span aria-hidden="true">🚀</span> LAUNCHES</a>
+    <a class="few-launches-quick" href="launches.html"><span class="rocket-icon" aria-hidden="true">🚀</span> LAUNCHES</a>
     <button type="button" class="few-menu-toggle" aria-expanded="false" aria-controls="few-fullscreen-menu" aria-label="打开全屏主菜单">
       <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
     </button>
   </div>
 </header>
 
-<main class="page-stage">
-  <section class="wrap subpage-hero">
-    <div class="subpage-hero-row">
-      <div>
-        <h1><em class="art-serif">Concept-to-Scale</em>产品判断与开源贡献</h1>
-        <p class="subpage-lead">在做 AI 应用时，先用工程骨架降低成本，再切分模型与规则边界，最后用固定基线验证真实效果。</p>
+<div class="few-subnav-bar wrap" role="navigation" aria-label="悬浮筛选与页面快捷导航">
+  <div class="few-industry-select-wrap">
+    <select id="few-global-select" class="few-industry-select" aria-label="跳转或筛选项目领域">
+      <option value="all">All Industries ▾</option>
+      <option value="featured">Featured Cases (SeaMe / CareerPilot)</option>
+      <option value="agent">Agent &amp; RAG Systems</option>
+      <option value="multimodal">Multimodal &amp; Voice Hardware</option>
+      <option value="tooling">Developer &amp; Creative Tools</option>
+    </select>
+  </div>
+  <div class="few-subnav-links">
+    <a class="subnav-tab" href="index.html">Home 首页</a>
+    <a class="subnav-tab" href="casebook.html">Casebook 精选案例</a>
+    <a class="subnav-tab" href="launches.html">All Launches 项目目录</a>
+    <a class="subnav-tab is-active" href="how-i-work.html">How I Work 产品判断</a>
+    <a class="subnav-tab" href="#contributions">Open Source 开源</a>
+    <a class="subnav-tab" href="about.html">About Me 关于我</a>
+  </div>
+</div>
+
+<main>
+  <section class="wrap subpage-band">
+    <div>
+      <div class="eyebrow">03 / PRINCIPLES &amp; OPEN SOURCE</div>
+      <h1><em class="art-serif">How I Work</em> 产品判断与开源贡献</h1>
+      <p class="subpage-band-lead">先用工程骨架降低使用与协作成本，再切分模型与规则边界，最后用固定评测基线验证真实效果。</p>
+    </div>
+    <div class="subpage-crumb">
+      <a href="launches.html">← 项目目录</a>
+      <span>·</span>
+      <a href="about.html">关于我与仓库 →</a>
+    </div>
+  </section>
+
+  <section class="approach" id="approach" style="padding-top: 40px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">PRODUCT PRINCIPLES</div>
+          <h2>把策略想清楚，用基线说话。</h2>
+        </div>
       </div>
-      <div class="subpage-nav-hint">
-        <a href="launches.html">← 项目目录</a>
-        <span>/</span>
-        <a href="about.html">关于我 →</a>
+      <div class="decision-accordion">
+        <details class="decision-item" open>
+          <summary><span class="number">01</span><div class="decision-title"><h3>先收窄问题，用统一骨架降低使用与协作成本</h3></div><span class="few-toggle-circle" aria-hidden="true"></span></summary>
+          <div class="decision-body">
+            <p>SeaMe 用 880 行接入 Prompt 统一 6 类工具的三步面板；CareerPilot 先做文本 MVP 跑通主闭环再扩多模态。</p>
+          </div>
+        </details>
+        <details class="decision-item">
+          <summary><span class="number">02</span><div class="decision-title"><h3>切分「模型生成」与「确定性规则/工程」边界</h3></div><span class="few-toggle-circle" aria-hidden="true"></span></summary>
+          <div class="decision-body">
+            <p>CareerPilot 禁止无来源扩写并强制人工确认；AIRI 先经冲突审核台再入库；SeaMe 用透明代理自动完成计费归因。</p>
+          </div>
+        </details>
+        <details class="decision-item">
+          <summary><span class="number">03</span><div class="decision-title"><h3>保留固定评测集与无提升结论，区分跑通与提效</h3></div><span class="few-toggle-circle" aria-hidden="true"></span></summary>
+          <div class="decision-body">
+            <p>MultiModal-QC 测试集 n=173：Accuracy 89.02%、F1 0.893、ROUGE-L 0.249；GradLoop Base / LoRA 各 10/10 smoke，固定 5 例评测未获提升，保留 Base（<a class="inline-evidence" href="https://github.com/Iroha-P/gradloop-ragsdk-omni-training" target="_blank" rel="noopener">查看模型实验仓 ↗</a>）。</p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <section id="principles-stage" class="wrap what-we-do-stage" aria-label="核心 AI 产品原则">
-    <div class="what-we-do-copy">
-      <span class="sparkle-mark" aria-hidden="true">✨</span>
-      <h2>把策略想清楚，<br>用基线说话。</h2>
-      <p>点击右侧卡片或使用下方按钮翻阅 3 项实践原则——每一条都来自真实实习、竞赛和开源复盘。</p>
-      <a class="button ghost" href="casebook.html">去案例中看落地 →</a>
-      <div class="stack-controls" aria-label="卡片切换控制">
-        <button type="button" class="stack-btn" data-dir="prev" aria-label="上一张原则卡片">←</button>
-        <button type="button" class="stack-btn" data-dir="next" aria-label="下一张原则卡片">→</button>
-        <span class="stack-counter">01 / 03</span>
-      </div>
-    </div>
-
-    <div class="principle-deck" role="region" aria-label="可点击切换的产品原则卡片组">
-      <article class="principle-card" data-pos="0">
-        <div>
-          <span class="principle-kicker">Principle 01</span>
-          <h3>先收窄问题，用统一骨架降低使用与协作成本</h3>
-          <p>SeaMe 用 880 行可执行接入 Prompt 统一 6 类生成工具的三步工作台；CareerPilot 先跑通纯文本检索验证 MVP 闭环，再扩展多模态能力。</p>
-        </div>
-        <div class="principle-proof">
-          <span>SeaMe 平台 · CareerPilot</span>
-          <a href="cases/ecommerce-ai-tools.html">查看案例 →</a>
-        </div>
-      </article>
-
-      <article class="principle-card" data-pos="1">
-        <div>
-          <span class="principle-kicker">Principle 02</span>
-          <h3>切分「模型生成」与「确定性规则 / 工程」边界</h3>
-          <p>CareerPilot 禁止无来源扩写并强制人工确认；AIRI 长期记忆先经冲突审核台校验再写入；SeaMe 用透明代理层自动完成计费归因，不让开发者手写埋点。</p>
-        </div>
-        <div class="principle-proof">
-          <span>AIRI Memory · SeaMe 计费代理</span>
-          <a href="cases/airi-memory.html">查看案例 →</a>
-        </div>
-      </article>
-
-      <article class="principle-card" data-pos="2">
-        <div>
-          <span class="principle-kicker">Principle 03</span>
-          <h3>保留固定评测集与无提升结论，区分「跑通」与「提效」</h3>
-          <p>MultiModal-QC 测试集 n=173：Accuracy 89.02%、F1 0.893、ROUGE-L 0.249；GradLoop Base / LoRA 各 10/10 smoke，固定 5 例评测未获提升，保留 Base。</p>
-        </div>
-        <div class="principle-proof">
-          <span>MultiModal-QC · GradLoop</span>
-          <a href="https://github.com/Iroha-P/gradloop-ragsdk-omni-training" target="_blank" rel="noopener">查看模型实验仓 ↗</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap contributions" id="contributions" aria-labelledby="contribution-title">
-    <div class="index-header">
+  <section class="wrap contributions" id="contributions" aria-labelledby="contribution-title" style="padding-top: 64px;">
+    <div class="section-head">
       <div>
-        <div class="eyebrow">OPEN SOURCE CONTRIBUTIONS</div>
+        <div class="eyebrow">OPEN SOURCE</div>
         <h2 id="contribution-title">开源贡献 · 华为昇腾 RAGSDK</h2>
       </div>
-      <p>将实际教学问答场景提炼并反哺上游工业级开源仓库。</p>
     </div>
     <div class="contribution-grid">
       <article class="contribution-card">
@@ -121,39 +122,28 @@
         <div class="contribution-top"><span>Ascend / RAGSDK · PR #172</span><b class="pr-status pending">CI 通过 · 待合并</b></div>
         <h3>RAGSDK 原生问答链路增强</h3>
         <p>升级为原生 API 链路（入库/向量召回/精排/生成），附昇腾 910B3 21 项单测与端到端验证。</p>
-        <a class="button ghost" href="https://gitcode.com/Ascend/RAGSDK/pull/172" target="_blank" rel="noopener">查看 PR #172 ↗</a>
+        <a class="button airi-site" href="https://gitcode.com/Ascend/RAGSDK/pull/172" target="_blank" rel="noopener">查看 PR #172 ↗</a>
       </article>
     </div>
 
-    <section class="few-next-launch" aria-label="前往关于我">
-      <span class="next-launch-eyebrow">Next Section</span>
-      <a class="next-launch-title" href="about.html">ABOUT ME · 能力全景与仓库 <span aria-hidden="true">→</span></a>
+    <section class="few-next-launch" aria-label="前往关于我" style="margin-top: 52px;">
+      <span class="next-launch-eyebrow">Next Section · 下一专栏</span>
+      <a class="next-launch-title" href="about.html">About Me · 能力全景与全部仓库 <span aria-hidden="true">→</span></a>
       <p class="next-launch-sub">查看个人背景、全栈工程能力、GitHub 公开仓库索引与版本历史。</p>
     </section>
   </section>
 </main>
 
-<footer class="few-light-footer">
-  <div class="wrap">
-    <div class="footer-light-grid">
-      <div>
-        <a class="footer-light-cta" href="about.html">ABOUT ME <span aria-hidden="true">→</span></a>
-        <p class="footer-light-role">How I Work · 产品判断与开源贡献</p>
-      </div>
-      <div class="footer-light-links">
-        <a href="index.html">首页</a>
-        <a href="casebook.html">精选案例</a>
-        <a href="launches.html">项目目录</a>
-        <a href="about.html">关于我</a>
-      </div>
-    </div>
-    <div class="footer-bottom-bar">
-      <span>© Wednesday / Iroha-P</span>
-      <a href="#">回到顶部 ↑</a>
-    </div>
+<footer class="wrap">
+  <a href="index.html" class="footer-brand">W. / Iroha-P</a>
+  <span>How I Work · 产品判断与开源</span>
+  <div class="footer-links">
+    <a href="launches.html">项目目录</a>
+    <a href="about.html">关于我与仓库</a>
+    <a href="#">回到顶部 ↑</a>
   </div>
 </footer>
 
-<script src="portfolio.js?v=20261205" defer></script>
+<script src="portfolio.js?v=20261205r2" defer></script>
 </body>
 </html>

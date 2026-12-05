@@ -3,65 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#08030f">
+  <meta name="theme-color" content="#0c0414">
   <title>关于我与开源仓库 About Me | Wednesday / Iroha-P</title>
   <meta name="description" content="关于 Wednesday / Iroha-P：AI 产品策划、Agent 编排、多模态应用开发能力与全部 GitHub 公开仓库索引。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
-  <link rel="stylesheet" href="few.css?v=20261205">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="casebook.css?v=20261205r2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>.few-menu-overlay:not(.is-open){position:fixed;visibility:hidden}</style>
 </head>
 <body>
 <a class="skip" href="#about">跳到个人介绍</a>
+<div class="few-page-curtain" aria-hidden="true"><span class="curtain-logo">Wednesday</span></div>
+<div class="few-ambient-canvas" aria-hidden="true">
+  <span class="ambient-blob blob-purple"></span>
+  <span class="ambient-blob blob-mint"></span>
+  <span class="ambient-blob blob-magenta"></span>
+</div>
 
 <header class="few-glass-header">
   <a class="brand" href="index.html">
-    <em class="brand-signature">Wednesday</em>
-    <span class="brand-sub">About</span>
+    <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/247766815?v=4" alt="Iroha-P 头像" width="44" height="44">
+    <span class="brand-text">
+      <em class="brand-signature" aria-hidden="true">Wednesday</em>
+      <span class="brand-name">Iroha-P · About</span>
+    </span>
   </a>
-  <nav class="few-top-nav" aria-label="主导航">
-    <a href="index.html" data-nav="index">首页</a>
-    <a href="casebook.html" data-nav="casebook">精选案例</a>
-    <a href="launches.html" data-nav="launches">项目目录</a>
-    <a href="how-i-work.html" data-nav="how-i-work">产品判断</a>
-    <a href="about.html" data-nav="about" class="is-current" aria-current="page">关于我</a>
-  </nav>
   <div class="few-header-actions">
-    <a class="few-launches-quick" href="launches.html"><span aria-hidden="true">🚀</span> LAUNCHES</a>
+    <a class="few-launches-quick" href="launches.html"><span class="rocket-icon" aria-hidden="true">🚀</span> LAUNCHES</a>
     <button type="button" class="few-menu-toggle" aria-expanded="false" aria-controls="few-fullscreen-menu" aria-label="打开全屏主菜单">
       <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
     </button>
   </div>
 </header>
 
-<main class="page-stage">
-  <section class="wrap subpage-hero">
-    <div class="subpage-hero-row">
-      <div>
-        <h1><em class="art-serif">Who I Am</em>关于我与公开仓库</h1>
-        <p class="subpage-lead">在产品策划与工程实现的交界处，把大模型能力转化为可靠、可评测的真实体验。</p>
-      </div>
-      <div class="subpage-nav-hint">
-        <a href="how-i-work.html">← 产品判断</a>
-        <span>/</span>
-        <a href="history/">版本历史档案 →</a>
-      </div>
+<div class="few-subnav-bar wrap" role="navigation" aria-label="悬浮筛选与页面快捷导航">
+  <div class="few-industry-select-wrap">
+    <select id="few-global-select" class="few-industry-select" aria-label="跳转或筛选项目领域">
+      <option value="all">All Industries ▾</option>
+      <option value="featured">Featured Cases (SeaMe / CareerPilot)</option>
+      <option value="agent">Agent &amp; RAG Systems</option>
+      <option value="multimodal">Multimodal &amp; Voice Hardware</option>
+      <option value="tooling">Developer &amp; Creative Tools</option>
+    </select>
+  </div>
+  <div class="few-subnav-links">
+    <a class="subnav-tab" href="index.html">Home 首页</a>
+    <a class="subnav-tab" href="casebook.html">Casebook 精选案例</a>
+    <a class="subnav-tab" href="launches.html">All Launches 项目目录</a>
+    <a class="subnav-tab" href="how-i-work.html">How I Work 产品判断</a>
+    <a class="subnav-tab" href="how-i-work.html#contributions">Open Source 开源</a>
+    <a class="subnav-tab is-active" href="about.html">About Me 关于我</a>
+  </div>
+</div>
+
+<main>
+  <section class="wrap subpage-band">
+    <div>
+      <div class="eyebrow">04 / ABOUT ME &amp; REPOSITORIES</div>
+      <h1><em class="art-serif">Identity &amp; Stack</em> 关于我与开源仓库</h1>
+      <p class="subpage-band-lead">在产品策划与工程实现的交界处，把大模型能力转化为可靠、可评测的真实体验。</p>
+    </div>
+    <div class="subpage-crumb">
+      <a href="how-i-work.html">← 产品判断</a>
+      <span>·</span>
+      <a href="history/">版本历史档案 →</a>
     </div>
   </section>
 
-  <section class="wrap about-grid" id="about">
+  <section class="wrap about" id="about" style="padding-top: 20px; padding-bottom: 56px;">
     <div class="about-title">
       <div class="eyebrow">PROFILE</div>
       <h2>Wednesday<span>Iroha-P / AI Product &amp; Builder</span></h2>
-      <p>聚焦 AI 产品策划、Agent 策略编排与多模态应用落地：既能拆解交互流程与评测口径，也能动手交付前后端闭环。</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
-        <a class="button primary" href="https://github.com/Iroha-P" target="_blank" rel="noopener">访问 GitHub 主页 ↗</a>
-        <a class="button ghost" href="history/">版本历史档案 ↗</a>
+      <p>在产品策划与工程实现的交界处，<br>把大模型能力转化为可靠体验。</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+        <a class="button dark" href="https://github.com/Iroha-P" target="_blank" rel="noopener">在 GitHub 了解更多 ↗</a>
+        <a class="button airi-site" href="history/">版本历史档案 ↗</a>
       </div>
     </div>
-    <div>
-      <p class="about-lead">三大核心能力栈：从业务需求拆解、规则边界定义，到端到端应用原型与模型微调评测。</p>
+    <div class="about-body">
+      <p class="about-lead">聚焦 AI 产品策划、Agent 编排与多模态应用落地：既能拆解交互流程与评测口径，也能动手交付前后端闭环。</p>
       <div class="about-row"><h3>产品与策略</h3><p>需求与流程设计 · Prompt 规范化 · Agent 状态流 · Badcase 归因与固定回归评测</p></div>
       <div class="about-row"><h3>应用开发</h3><p>Python · FastAPI · LangGraph · SSE / WebSocket · RAG 与长期记忆 · 多工具平台接入</p></div>
       <div class="about-row"><h3>模型实践</h3><p>Qwen2-VL · MiniCPM-o · Gemma · LoRA/QLoRA · GPT-SoVITS · 昇腾 910B3 对照评测</p></div>
@@ -72,40 +95,42 @@
     <details class="repo-drawer" open>
       <summary class="repo-drawer-summary">
         <div>
-          <span class="eyebrow">OPEN SOURCE REPOSITORIES</span>
+          <span class="eyebrow">MORE / OPEN SOURCE REPOSITORIES</span>
           <h3>全部公开 GitHub 仓库索引</h3>
         </div>
         <span class="few-toggle-circle" aria-hidden="true"></span>
       </summary>
-      <p id="repoStatus" class="source-note" style="margin-top: 14px;">加载公开仓库索引…</p>
+      <p id="repoStatus" class="source-note">加载公开仓库索引…</p>
       <div id="repoList" class="repo-list"></div>
       <noscript><a href="https://github.com/Iroha-P?tab=repositories">查看全部公开仓库 ↗</a></noscript>
     </details>
   </section>
+
+  <section class="wrap contact few-footer-card">
+    <div class="few-footer-grid">
+      <div>
+        <div class="eyebrow">LET’S BUILD SOMETHING USEFUL</div>
+        <h2>期待让 AI，<br>解决下一个具体问题。</h2>
+      </div>
+      <div>
+        <p>AI 产品经理 / Agent 编排 / 大模型应用开发</p>
+        <a href="https://github.com/Iroha-P" target="_blank" rel="noopener" class="round-link" aria-label="访问我的 GitHub">↗</a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="few-light-footer">
-  <div class="wrap">
-    <div class="footer-light-grid">
-      <div>
-        <a class="footer-light-cta" href="https://github.com/Iroha-P" target="_blank" rel="noopener">GET IN TOUCH <span aria-hidden="true">→</span></a>
-        <p class="footer-light-role" id="copyright">Wednesday / Iroha-P · AI 产品经理 / Agent 编排 / 大模型应用开发</p>
-      </div>
-      <div class="footer-light-links">
-        <a href="index.html">首页</a>
-        <a href="casebook.html">精选案例</a>
-        <a href="launches.html">项目目录</a>
-        <a href="history/">版本历史</a>
-      </div>
-    </div>
-    <div class="footer-bottom-bar">
-      <span>© Wednesday / Iroha-P</span>
-      <a href="#">回到顶部 ↑</a>
-    </div>
+<footer class="wrap">
+  <a href="index.html" class="footer-brand">W. / Iroha-P</a>
+  <span id="copyright">Wednesday / Iroha-P</span>
+  <div class="footer-links">
+    <a href="casebook.html">精选案例</a>
+    <a href="history/">版本历史</a>
+    <a href="#">回到顶部 ↑</a>
   </div>
 </footer>
 
-<script src="portfolio.js?v=20261205" defer></script>
+<script src="portfolio.js?v=20261205r2" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>
