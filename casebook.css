@@ -3995,9 +3995,6 @@ small,
 /* =========================================================================
    MULTI-PAGE NAVIGATION ADDITIONS (Built strictly on origin/main visual system)
    ========================================================================= */
-@view-transition {
-  navigation: auto;
-}
 
 /* Sub-page compact top band */
 .subpage-band {
