@@ -29,7 +29,7 @@
 
 | 输出文件名 | 对应项目 / 模块 | 获取方式建议 | 接入目标页面 |
 | :--- | :--- | :--- | :--- |
-| `work/covers/seame.png` | **SeaMe AI 电商工具平台**（海艺互娱实习） | **优先实拍**：直接打开 `https://www.seame.ai/zh/` 截取 `1440×900` 官网首页，或在其真实前端截图外叠加鲜明暗紫/钴蓝展示框 | `casebook.html`、`launches.html`、`cases/ecommerce-ai-tools.html` |
+| `work/covers/seame.png` | **SeaMe AI 电商工具平台**（海艺互娱实习） | **优先实拍**：直接打开 `https://www.seame.com.cn/` 截取 `1440×900` 官网首页，或在其真实前端截图外叠加鲜明暗紫/钴蓝展示框 | `casebook.html`、`launches.html`、`cases/ecommerce-ai-tools.html` |
 | `work/covers/careerpilot.png` | **职航 CareerPilot**（星火杯全球总决赛二等奖） | 基于真实底座截图 `../assets/gradloop-public-qa.png`，用 GPT 按 Code Island / MiniBox 落地页风重塑封面 | `casebook.html`、`launches.html`、`cases/careerpilot.html` |
 | `work/covers/ascend-rag.png` | **华为昇腾 RAGSDK 开源贡献**（PR #130 / #172） | 优先结合 `https://gitcode.com/Ascend/RAGSDK/pull/130` 真实页面截图，用 GPT 合成暗黑开发者风格封面 | `how-i-work.html`（`#contributions`） |
 | `work/covers/strategy.png` | **产品判断「把策略想清楚」**（AI 产品方法论） | 用 GPT 按 Linear / Stripe / Figma 扁平平面编辑风生成三阶段决策蓝图封面 | `how-i-work.html`（`#approach`） |
@@ -77,7 +77,7 @@
   ```
 
 ### 4. `work/covers/seame.png`（SeaMe AI 电商工具平台）
-- **优先方案**：直接在本地浏览器打开 `https://www.seame.ai/zh/`，以 `1440×900` 分辨率截取首页首屏保存为 `work/covers/seame.png`。
+- **优先方案**：直接在本地浏览器打开 `https://www.seame.com.cn/`，以 `1440×900` 分辨率截取首页首屏保存为 `work/covers/seame.png`。
 - **若需再包装**：参考 `../assets/code-island.png` 的做法——将真实 SeaMe 官网首页截图放在右侧/背景，叠加暗紫-钴蓝高对比渐变蒙版，左侧放干净的 `SeaMe AI Studio` 标题、`6 Tool Categories · Unified Workbench` 标签与简洁装饰边框。
 
 ---

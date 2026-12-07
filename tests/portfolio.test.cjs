@@ -53,7 +53,7 @@ test('the AIRI feature lives on the homepage and casebook holds the two featured
     const localCase = fs.readFileSync(path.join(root, location), 'utf8');
     assert.ok(localCase.includes('href="../casebook.html"') || localCase.includes('href="../launches.html"'));
   }
-  const publicSiteLink = 'href="https://www.seame.ai/zh/"';
+  const publicSiteLink = 'href="https://www.seame.com.cn/"';
   const seaMe = fs.readFileSync(path.join(root, 'cases/ecommerce-ai-tools.html'), 'utf8');
   assert.ok(featured.includes(publicSiteLink));
   assert.ok(seaMe.includes(publicSiteLink));

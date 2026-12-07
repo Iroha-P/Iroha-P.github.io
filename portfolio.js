@@ -428,7 +428,7 @@ if (!menuOverlay) {
         </div>
         <div class="menu-meta-block">
           <span>LIVE PLATFORMS</span>
-          <p><a href="https://www.seame.ai/zh/" target="_blank" rel="noopener">SeaMe 官方市集 ↗</a><br><a href="${rootPrefix}demo/gradloop/" target="_blank" rel="noopener">GradLoop 公开合成演示 ↗</a></p>
+          <p><a href="https://www.seame.com.cn/" target="_blank" rel="noopener">SeaMe 官方市集 ↗</a><br><a href="${rootPrefix}demo/gradloop/" target="_blank" rel="noopener">GradLoop 公开合成演示 ↗</a></p>
         </div>
       </aside>
     </div>
