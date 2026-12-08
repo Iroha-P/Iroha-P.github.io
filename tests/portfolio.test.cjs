@@ -44,7 +44,7 @@ test('the AIRI feature lives on the homepage and casebook holds the two featured
   assert.match(html, /id="airi"/);
   assert.match(html, /assets\/hero-airi-character-original\.png/);
   assert.match(html, /href="casebook\.html">进入精选案例/);
-  const featured = casebookHtml.slice(casebookHtml.indexOf('id="featured"'));
+  const featured = casebookHtml.slice(casebookHtml.indexOf('id="featured"'), casebookHtml.indexOf('</main>'));
   const titles = Array.from(featured.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1].replace(/<[^>]+>/g, ''));
   assert.deepEqual(titles, ['SeaMe AI 电商工具平台', '职航 CareerPilot', 'AIRI Memory Agent']);
   for (const filename of ['ecommerce-ai-tools', 'careerpilot', 'airi-memory']) {
