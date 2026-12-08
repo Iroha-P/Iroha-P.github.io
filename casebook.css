@@ -5213,3 +5213,120 @@ small,
 @media (max-width: 640px) {
   .stage-step-grid { grid-template-columns: 1fr; }
 }
+
+
+/* =========================================================================
+   UNIFIED 16:9 DARK EDITORIAL COVERS (Homepage Gallery Rows + Casebook +
+   Launches + How-I-Work — preserves full un-clipped 16:9 Code-Island framing)
+   ========================================================================= */
+
+.home-dir-row.has-thumb {
+  grid-template-columns: 44px 248px minmax(0, 1fr) 46px;
+  gap: 18px 28px;
+  padding: 24px 18px;
+}
+
+.home-dir-thumb {
+  width: 248px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #06070b;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  flex-shrink: 0;
+}
+
+.home-dir-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-dir-row.has-thumb:hover .home-dir-thumb {
+  border-color: rgba(2, 195, 157, 0.52);
+}
+
+.home-dir-row.has-thumb:hover .home-dir-thumb img {
+  transform: scale(1.04);
+}
+
+.home-dir-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.home-dir-tags span {
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c9c2df;
+}
+
+.home-dir-row.has-thumb:hover .home-dir-tags span {
+  border-color: rgba(2, 195, 157, 0.36);
+  color: #7dfce0;
+}
+
+/* Full un-clipped 16:9 dark cover framing for Casebook / Launches / How I Work */
+.crystal-media-box.is-16x9 {
+  background: #06070b;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.crystal-media-box.is-16x9 img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.few-launch-row .project-media.is-dark-cover {
+  padding: 0;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #06070b;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.few-launch-row .project-media.is-dark-cover img {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.visual-banner-media.is-16x9 {
+  background: #06070b;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.visual-banner-media.is-16x9 img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 960px) {
+  .home-dir-row.has-thumb {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px 10px;
+  }
+  .home-dir-row.has-thumb .home-dir-num,
+  .home-dir-row.has-thumb .few-row-arrow {
+    display: none;
+  }
+  .home-dir-thumb {
+    width: 100%;
+  }
+}
