@@ -604,3 +604,32 @@ if (!document.querySelector('.few-airi-float')) {
   document.body.appendChild(floatEl);
 }
 
+
+// 7. Numbers strip count-up (few.io "Few in Numbers")
+(() => {
+  const nums = document.querySelectorAll('.hr-numbers [data-count]');
+  if (!nums.length || reducedMotion || !('IntersectionObserver' in window)) return;
+  const animate = (el) => {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const start = performance.now();
+    const dur = 1400;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    };
+    requestAnimationFrame(step);
+  };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animate(entry.target);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  nums.forEach((el) => obs.observe(el));
+})();

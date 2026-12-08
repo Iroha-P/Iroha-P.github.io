@@ -5842,3 +5842,286 @@ small,
     margin: 0;
   }
 }
+
+/* =========================================================================
+   FEW.IO-PARITY ADDITIONS (2026-12-09)
+   Numbers strip · Endorsement wall · HR FAQ · Film grain · Nav/rocket motion
+   ========================================================================= */
+
+/* ---------- Numbers strip ---------- */
+.hr-numbers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 48px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hr-numbers > div {
+  padding: 28px 22px 6px;
+}
+
+.hr-numbers > div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hr-numbers dt {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: baseline;
+  gap: 4px;
+  font-family: "Manrope", "Noto Sans SC", sans-serif;
+  font-size: clamp(34px, 3.4vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(100deg, #ffffff 10%, #7dfce0 60%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hr-numbers dt small {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 0.34em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #7dfce0;
+  -webkit-text-fill-color: #7dfce0;
+}
+
+.hr-numbers dd {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #b9b1d3;
+}
+
+/* ---------- Endorsement wall ---------- */
+.endorse-wall {
+  margin-top: 72px;
+  padding: 30px 0 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(2, 195, 157, 0.04), rgba(124, 58, 237, 0.06), rgba(2, 195, 157, 0.04));
+  overflow: hidden;
+}
+
+.endorse-caption {
+  margin: 0 auto 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #8f87ad;
+}
+
+.endorse-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.endorse-track {
+  display: flex;
+  width: max-content;
+  gap: 72px;
+  animation: endorseScroll 38s linear infinite;
+}
+
+.endorse-row:hover .endorse-track {
+  animation-play-state: paused;
+}
+
+.endorse-item {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+  opacity: 0.72;
+  transition: opacity 220ms ease;
+}
+
+.endorse-item:hover {
+  opacity: 1;
+}
+
+.endorse-item b {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.endorse-item i {
+  font-style: normal;
+  font-size: 14px;
+  color: #02c39d;
+}
+
+@keyframes endorseScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- HR FAQ ---------- */
+.hr-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 64px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.hr-faq-intro {
+  position: sticky;
+  top: 200px;
+  align-self: start;
+}
+
+.hr-faq-intro h2 {
+  margin: 14px 0 12px;
+  font-size: clamp(30px, 3.2vw, 44px);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.hr-faq-intro p {
+  margin: 0 0 26px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #b9b1d3;
+}
+
+.hr-faq-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hr-faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hr-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 4px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+  transition: color 200ms ease;
+}
+
+.hr-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.hr-faq-item summary:hover {
+  color: #7dfce0;
+}
+
+.hr-faq-item summary .few-toggle-circle {
+  flex-shrink: 0;
+}
+
+.hr-faq-item[open] .few-toggle-circle {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0c0414;
+}
+
+.hr-faq-item[open] .few-toggle-circle::before {
+  content: "−";
+}
+
+.hr-faq-item p {
+  margin: 0;
+  padding: 0 56px 26px 4px;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #c3bbdc;
+}
+
+/* ---------- Subtle film grain (few.io Noise overlay) ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* ---------- Navbar drop-in on load ---------- */
+@keyframes fewNavDrop {
+  from { transform: translateY(-140%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+header.few-glass-header {
+  animation: fewNavDrop 700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards;
+}
+
+.few-subnav-bar {
+  animation: fewNavDrop 700ms cubic-bezier(0.22, 1, 0.36, 1) 220ms backwards;
+}
+
+/* ---------- Rocket takeoff on Launches pill hover ---------- */
+@keyframes fewRocketTakeoff {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  45% { transform: translate(14px, -16px) rotate(8deg); opacity: 0; }
+  46% { transform: translate(-12px, 14px) rotate(8deg); opacity: 0; }
+  100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+
+.few-launches-quick:hover .rocket-icon,
+.few-launches-quick:focus-visible .rocket-icon {
+  animation: fewRocketTakeoff 900ms cubic-bezier(0.72, 0.09, 0.23, 0.89);
+}
+
+@media (max-width: 960px) {
+  .hr-numbers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hr-numbers > div {
+    border-left: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 22px 4px 18px;
+  }
+  .hr-numbers > div:last-child {
+    grid-column: 1 / -1;
+  }
+  .hr-faq {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .hr-faq-intro {
+    position: static;
+  }
+  .hr-faq-item summary {
+    font-size: 17px;
+  }
+  .hr-faq-item p {
+    padding-right: 4px;
+  }
+  .endorse-track {
+    gap: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .endorse-track,
+  header.few-glass-header,
+  .few-subnav-bar,
+  .few-launches-quick:hover .rocket-icon {
+    animation: none !important;
+  }
+}
