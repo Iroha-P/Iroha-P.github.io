@@ -5778,3 +5778,67 @@ small,
     padding-top: 56px;
   }
 }
+
+/* ---------- Education & availability line (Home hero / About) ---------- */
+.hero-edu {
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c9c1e2;
+}
+
+.hero-edu strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.hero-edu b {
+  color: #02c39d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero-edu-sep {
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin: 0 12px;
+  vertical-align: -0.1em;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.about-facts {
+  margin: 22px 0 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.about-facts > div {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.about-facts dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: #02c39d;
+}
+
+.about-facts dd {
+  margin: 0;
+  font-size: 14px;
+  color: #e6e1f7;
+}
+
+@media (max-width: 560px) {
+  .hero-edu-sep {
+    display: block;
+    width: 0;
+    height: 4px;
+    margin: 0;
+  }
+}
