@@ -472,7 +472,7 @@ if (menuToggleBtn && menuOverlay) {
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revealCandidates = [
     ...document.querySelectorAll(
-      '.section-head, .featured-heading, .evidence-strip, .featured-case, .few-launch-row, .contribution-card, .decision-item, .evidence-grid article, .about-row, .case-narrative section, .few-next-launch'
+      '.section-head, .featured-heading, .evidence-strip, .crystal-stat, .featured-case, .crystal-case, .visual-banner-split, .home-dir-row, .few-launch-row, .contribution-card, .decision-item, .evidence-grid article, .about-row, .case-narrative section, .few-next-launch'
     ),
   ];
   revealCandidates.forEach((el, idx) => {
@@ -494,6 +494,34 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   revealCandidates.forEach((el) => revealObs.observe(el));
 } else {
   document.querySelectorAll('.few-reveal').forEach((el) => el.classList.add('is-revealed'));
+}
+
+// 5b. Linear/Vercel-style Pointer Spotlight Sheen on reading & strategy cards
+if (finePointer && !reducedMotion) {
+  const spotlightCards = document.querySelectorAll(
+    '.crystal-case, .crystal-stat, .visual-banner-split, .contribution-card, .decision-item'
+  );
+  spotlightCards.forEach((card) => {
+    card.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+        card.style.setProperty('--spot-x', `${x.toFixed(1)}%`);
+        card.style.setProperty('--spot-y', `${y.toFixed(1)}%`);
+        card.style.setProperty('--spot-opacity', '1');
+      },
+      { passive: true }
+    );
+    card.addEventListener(
+      'pointerleave',
+      () => {
+        card.style.setProperty('--spot-opacity', '0');
+      },
+      { passive: true }
+    );
+  });
 }
 
 // Footer card subtle scroll-scale (Few.io Footer-module scale effect)
