@@ -8,7 +8,7 @@
   <meta name="description" content="Wednesday / Iroha-P 的 AI 产品判断、评测基线与华为昇腾 RAGSDK 开源贡献记录。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="casebook.css?v=20261208r1">
+  <link rel="stylesheet" href="casebook.css?v=20261208r2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -76,34 +76,8 @@
   <section class="approach" id="approach" style="padding-top: 36px; background: transparent; border-top: 0;">
     <div class="wrap">
       <div class="visual-banner-split">
-        <div class="tech-stage stage-strategy" aria-label="AI 产品三层决策架构图">
-          <div class="stage-top-meta">
-            <span>AI PRODUCT DECISION FRAMEWORK</span>
-            <span class="stage-top-pill">FIG. 02 · METHOD</span>
-          </div>
-          <div class="stage-ui-body">
-            <div class="stage-step-grid">
-              <div class="stage-mini-card">
-                <span>01 / FRAME</span>
-                <strong>收窄场景骨架</strong>
-                <small>880 行规范统一 6 类工具，先纯文本 MVP</small>
-              </div>
-              <div class="stage-mini-card">
-                <span>02 / GUARD</span>
-                <strong>切分模型与规则</strong>
-                <small>证据约束 + 冲突审核台 + 透明代理计费</small>
-              </div>
-              <div class="stage-mini-card">
-                <span>03 / VERIFY</span>
-                <strong>固定基线复测</strong>
-                <small>n=173 离线集 &amp; 20 条 Badcase 回归</small>
-              </div>
-            </div>
-            <div class="stage-terminal-line">
-              <span>HONEST EVAL BOUNDARY</span>
-              <strong>区分「跑通」与「提效」</strong>
-            </div>
-          </div>
+        <div class="visual-banner-media is-16x9">
+          <img src="assets/strategy-framework-cover.jpg" alt="AI 产品三道防线决策架构图：01 Frame 统一骨架、02 Guard 规则边界、03 Verify 固定基线" width="1440" height="810" loading="lazy" decoding="async">
         </div>
         <div class="visual-banner-copy">
           <div class="eyebrow">01 / PRODUCT STRATEGY</div>
@@ -145,19 +119,25 @@
         <div class="tags"><span>Ascend / RAGSDK</span><span>PR #130 已合入主干</span><span>昇腾 910B3 21 项单测</span></div>
       </div>
       <div class="visual-banner-media is-16x9">
-        <img src="assets/ascend-ragsdk-cover.jpg" alt="华为昇腾 Ascend RAGSDK 开源贡献展示封面" width="1440" height="810" loading="lazy" decoding="async">
+        <img src="assets/ascend-ragsdk-cover.png" alt="华为昇腾 Ascend RAGSDK 开源贡献展示封面" width="1440" height="810" loading="lazy" decoding="async">
       </div>
     </div>
 
     <div class="contribution-grid">
       <article class="contribution-card">
         <div class="contribution-top"><span>Ascend / RAGSDK · PR #130</span><b class="pr-status merged">已合并</b></div>
+        <div class="contribution-media">
+          <img src="assets/pr130-math-rag.jpg" alt="Ascend RAGSDK PR #130 教培数学 RAG 四步流水线示意" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
         <h3>教培数学 RAG 最佳实践</h3>
         <p>补充本地可运行的数学问答示例，覆盖资料清洗、公式规范化、切分检索与 Prompt 组装，已合入上游。</p>
         <a class="button primary" href="https://gitcode.com/Ascend/RAGSDK/pull/130" target="_blank" rel="noopener">查看 PR #130 ↗</a>
       </article>
       <article class="contribution-card">
         <div class="contribution-top"><span>Ascend / RAGSDK · PR #172</span><b class="pr-status pending">CI 通过 · 待合并</b></div>
+        <div class="contribution-media">
+          <img src="assets/pr172-native-pipeline.jpg" alt="Ascend RAGSDK PR #172 原生问答链路与昇腾 910B3 21 项单测验证示意" width="1440" height="810" loading="lazy" decoding="async">
+        </div>
         <h3>RAGSDK 原生问答链路增强</h3>
         <p>升级为原生 API 链路（入库/向量召回/精排/生成），附昇腾 910B3 21 项单测与端到端验证。</p>
         <a class="button airi-site" href="https://gitcode.com/Ascend/RAGSDK/pull/172" target="_blank" rel="noopener">查看 PR #172 ↗</a>
