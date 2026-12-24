@@ -40,14 +40,18 @@ test('the homepage explicitly includes LLM applications, Agent and multimodal wo
   assert.match(html, /Agent、RAG 与多模态/);
 });
 
-test('the AIRI feature lives on the homepage and casebook holds the two featured case studies', () => {
+test('the AIRI feature lives on the homepage and casebook holds the four featured case studies', () => {
   assert.match(html, /id="airi"/);
   assert.match(html, /assets\/hero-airi-character-original\.png/);
   assert.match(html, /href="casebook\.html">进入精选案例/);
   const featured = casebookHtml.slice(casebookHtml.indexOf('id="featured"'), casebookHtml.indexOf('</main>'));
   const titles = Array.from(featured.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1].replace(/<[^>]+>/g, ''));
-  assert.deepEqual(titles, ['SeaMe AI 电商工具平台', '职航 CareerPilot', 'AIRI Memory Agent']);
-  for (const filename of ['ecommerce-ai-tools', 'careerpilot', 'airi-memory']) {
+  assert.deepEqual(titles, ['这件针织衫能标「纯棉」吗？', 'SeaMe AI 电商工具平台', '职航 CareerPilot', 'AIRI Memory Agent']);
+  const eg = featured.match(/<article id="egagent-case".*?<\/article>/s)[0];
+  for (const url of ['demo/egagent/', 'projects/egagent/', 'cases/egagent.html']) {
+    assert.ok(eg.includes(`href="${url}"`));
+  }
+  for (const filename of ['egagent', 'ecommerce-ai-tools', 'careerpilot', 'airi-memory']) {
     const location = `cases/${filename}.html`;
     assert.ok(featured.includes(`href="${location}"`));
     const localCase = fs.readFileSync(path.join(root, location), 'utf8');
@@ -79,7 +83,7 @@ test('All 9 projects are ranked by importance without removing any existing proj
   const titles = Array.from(additionalProjects.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1]);
   assert.deepEqual(titles.slice(0, 9), [
     'EGAgent 跨境商品审核与商家运营',
-    'SeaMe AI 电商工具平台', '职航 CareerPilot', 'AIRI Memory Agent', 'GradLoop',
+    'SeaMe AI 电商工具平台', 'GradLoop', '职航 CareerPilot', 'AIRI Memory Agent',
     'MultiModal-QC', 'MiniBox', 'Code Island', 'Image2 Local Studio',
   ]);
   assert.match(launchesHtml + howIWorkHtml, /89\.02% Acc/);
@@ -95,9 +99,16 @@ test('GradLoop distinguishes the public synthetic demo from the local model lab'
   assert.match(howIWorkHtml, /https:\/\/github\.com\/Iroha-P\/gradloop-ragsdk-omni-training/);
 });
 
-test('case 09 leads the original eight cases and all local images exist', () => {
+test('case numbers and next links follow the directory and all local images exist', () => {
   const numbers = Array.from(launchesHtml.matchAll(/class="case-number [^"]+">(\d+)/g), (match) => match[1]);
-  assert.deepEqual(numbers, ['09', '01', '02', '03', '04', '05', '06', '07', '08']);
+  assert.deepEqual(numbers, ['01', '02', '03', '04', '05', '06', '07', '08', '09']);
+  const files = [...launchesHtml.matchAll(/class="few-row-arrow" href="cases\/([^"]+)"/g)].map(m => m[1]);
+  assert.equal(files.length, 9);
+  files.forEach((file, i) => {
+    const page = fs.readFileSync(path.join(root, 'cases', file), 'utf8');
+    assert.ok(page.includes(`CASE ${numbers[i]} ·`), file);
+    assert.ok(page.includes(`class="next-launch-title" href="${files[(i+1)%files.length]}"`), file);
+  });
   for (const pageText of [html, casebookHtml, launchesHtml, howIWorkHtml, aboutHtml]) {
     for (const [, filename] of pageText.matchAll(/<img[^>]+src="(assets\/[^\"]+)"/g)) {
       assert.ok(fs.existsSync(path.join(root, filename)), `Missing image: ${filename}`);

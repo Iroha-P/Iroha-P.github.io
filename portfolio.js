@@ -317,15 +317,15 @@ if (headerEl) {
       <div class="few-industry-select-wrap">
         <select class="few-industry-select" aria-label="快速跳转项目案例" onchange="if(this.value)location.href=this.value">
           <option value="">All Launches ▾</option>
-          <option value="${rootPrefix}cases/ecommerce-ai-tools.html">01 SeaMe AI 电商工具平台</option>
-          <option value="${rootPrefix}cases/careerpilot.html">02 职航 CareerPilot</option>
-          <option value="${rootPrefix}cases/airi-memory.html">03 AIRI Memory Agent</option>
-          <option value="${rootPrefix}cases/gradloop.html">04 GradLoop 研循</option>
-          <option value="${rootPrefix}cases/multimodal-qc.html">05 MultiModal-QC</option>
-          <option value="${rootPrefix}cases/minibox.html">06 MiniBox 语音硬件</option>
-          <option value="${rootPrefix}cases/code-island.html">07 Code Island</option>
-          <option value="${rootPrefix}cases/image-studio.html">08 Image2 Local Studio</option>
-          <option value="${rootPrefix}cases/egagent.html">09 EGAgent</option>
+          <option value="${rootPrefix}cases/egagent.html">01 EGAgent</option>
+          <option value="${rootPrefix}cases/ecommerce-ai-tools.html">02 SeaMe AI 电商工具平台</option>
+          <option value="${rootPrefix}cases/gradloop.html">03 GradLoop 研循</option>
+          <option value="${rootPrefix}cases/careerpilot.html">04 职航 CareerPilot</option>
+          <option value="${rootPrefix}cases/airi-memory.html">05 AIRI Memory Agent</option>
+          <option value="${rootPrefix}cases/multimodal-qc.html">06 MultiModal-QC</option>
+          <option value="${rootPrefix}cases/minibox.html">07 MiniBox 语音硬件</option>
+          <option value="${rootPrefix}cases/code-island.html">08 Code Island</option>
+          <option value="${rootPrefix}cases/image-studio.html">09 Image2 Local Studio</option>
         </select>
       </div>
       <div class="few-subnav-links">
@@ -366,7 +366,7 @@ if (headerEl) {
     } else {
       const quickLink = document.createElement('a');
       quickLink.className = 'few-launches-quick';
-      quickLink.href = `${rootPrefix}index.html#featured`;
+      quickLink.href = `${rootPrefix}launches.html`;
       quickLink.innerHTML = '<span class="rocket-icon" aria-hidden="true">🚀</span> LAUNCHES';
       actionsDiv.appendChild(quickLink);
     }
@@ -602,7 +602,13 @@ if (!document.querySelector('.few-airi-float')) {
       <img src="${rootPrefix}assets/hero-airi-character-original.png" alt="" width="72" height="72">
     </span>
   `;
-  document.body.appendChild(floatEl);
+  const compact = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)');
+  const dockAvatar = () => {
+    const bar = document.querySelector('.few-subnav-bar');
+    (compact.matches && bar ? bar : document.body).appendChild(floatEl);
+  };
+  compact.addEventListener('change', dockAvatar);
+  dockAvatar();
 }
 
 

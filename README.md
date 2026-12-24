@@ -2,25 +2,37 @@
 
 # Wednesday / Iroha-P
 
-**AI 产品思考 · 大模型应用开发 · Agent · 多模态**
+**AI 产品 · Agent 应用开发**
 
-从知识检索与工作流编排，到模型微调、语音交互与开发工具。
+我从电商运营和求职训练中的具体问题出发，设计 AI 工具和 Agent 工作流，用可追溯的证据和回归测试检查结果。
 
-[![Website](https://img.shields.io/badge/Portfolio-GitHub%20Pages-0969DA?style=flat-square&logo=github&logoColor=white)](https://iroha-p.github.io/)
-[![Focus](https://img.shields.io/badge/Focus-LLM%20%26%20Agent-16846B?style=flat-square)](#精选项目)
-[![Multimodal](https://img.shields.io/badge/Multimodal-Vision%20%26%20Voice-9A6700?style=flat-square)](#精选项目)
+**[个人简历 ↗](https://iroha-p.github.io/)**　 · 　**[3D 作品集 ↗](https://iroha-p.github.io/experience/)**
 
-**[访问在线作品集](https://iroha-p.github.io/)** · **[版本历史](https://iroha-p.github.io/history/)** · **[精选项目](#精选项目)** · **[技术专题](#技术专题)** · **[GitHub](https://github.com/Iroha-P)**
+简历版可查看项目经历与复盘，3D 版可观看九个项目的演示。
 
-[![在线浏览米白紫色最终版](https://img.shields.io/badge/历史存档-米白紫色最终版-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://iroha-p.github.io/history/cream-purple/)
-
-[查看米白紫色版的固定源码快照](https://github.com/Iroha-P/Iroha-P.github.io/tree/5460a50b876b43fad25f5c81663b7f1f7adb086e)
+[精选项目](#精选项目) · [技术专题](#技术专题) · [更多作品](#更多作品)
 
 </div>
 
----
-
 ## 精选项目
+
+<h3>EGAgent</h3>
+<a href="https://iroha-p.github.io/cases/egagent.html">
+  <img src="experience/covers/egagent.jpg" align="right" width="32%" alt="EGAgent 跨境商品审核封面">
+</a>
+<p><strong>跨境商品审核</strong></p>
+<p>核对商品材料，追溯驳回原因，让运营人员能向商家解释审核结果。</p>
+<p><a href="https://iroha-p.github.io/cases/egagent.html">产品复盘</a> · <a href="https://iroha-p.github.io/projects/egagent/">产品官网</a> · <a href="https://iroha-p.github.io/demo/egagent/">试审一件商品</a></p>
+<br clear="all">
+
+<h3>SeaMe AI</h3>
+<a href="https://iroha-p.github.io/cases/ecommerce-ai-tools.html">
+  <img src="assets/seame-cover.png" align="right" width="32%" alt="SeaMe AI 电商 AI 工具平台封面">
+</a>
+<p><strong>电商 AI 工具平台</strong></p>
+<p>为六类生成工具统一操作流程，让用户找回中断的任务，让团队看清每次生成的成本。</p>
+<p><a href="https://iroha-p.github.io/cases/ecommerce-ai-tools.html">产品复盘</a> · <a href="https://www.seame.com.cn/">SeaMe 官方市集</a></p>
+<br clear="all">
 
 <h3>GradLoop</h3>
 <a href="https://iroha-p.github.io/projects/gradloop/">
@@ -30,6 +42,25 @@
 <p>证据引用、LangGraph 工作流、人工确认与学习复盘。应用工程与模型实验独立维护。</p>
 <p><code>RAG</code> <code>LangGraph</code> <code>FastAPI / SSE</code></p>
 <p><a href="https://iroha-p.github.io/projects/gradloop/">项目介绍</a> · <a href="https://iroha-p.github.io/demo/gradloop/">公开 Demo</a><br><a href="https://github.com/Iroha-P/gradloop-ragsdk-omni">应用源码</a> · <a href="https://github.com/Iroha-P/gradloop-ragsdk-omni-training">模型实验</a></p>
+<br clear="all">
+
+<h3>CareerPilot</h3>
+<a href="https://iroha-p.github.io/cases/careerpilot.html">
+  <img src="experience/covers/careerpilot.jpg" align="right" width="32%" alt="CareerPilot 求职训练封面">
+</a>
+<p><strong>求职训练</strong></p>
+<p>基于 GradLoop 构建求职流程，用 20 条固定用例检查简历改写是否引入无来源的经历。</p>
+<p><a href="https://iroha-p.github.io/cases/careerpilot.html">产品复盘</a></p>
+<br clear="all">
+
+<h3>AIRI Memory Agent</h3>
+<a href="https://iroha-p.github.io/airi-gemma/">
+  <img src="assets/airi-gemma.png" align="right" width="32%" alt="AIRI Gemma 本地部署与记忆 Agent 展示页">
+</a>
+<p><strong>本地优先的长期记忆 Agent</strong></p>
+<p>基于 AIRI 的扩展，探索长期记忆、RAG、知识审核与 LoRA 候选数据链路。</p>
+<p><code>Gemma / Ollama</code> <code>Memory</code> <code>RAG</code></p>
+<p><a href="https://iroha-p.github.io/airi-gemma/">项目介绍</a> · <a href="https://github.com/Iroha-P/airi-gemma">扩展仓库</a> · <a href="https://github.com/moeru-ai/airi">AIRI 上游</a></p>
 <br clear="all">
 
 <h3>MultiModal-QC</h3>
@@ -42,15 +73,7 @@
 <p><a href="https://iroha-p.github.io/MultiModal-QC/">项目介绍</a> · <a href="https://github.com/Iroha-P/MultiModal-QC">源码与评测</a></p>
 <br clear="all">
 
-<h3>AIRI Memory Agent</h3>
-<a href="https://iroha-p.github.io/airi-gemma/">
-  <img src="assets/airi-gemma.png" align="right" width="32%" alt="AIRI Gemma 本地部署与记忆 Agent 展示页">
-</a>
-<p><strong>本地优先的长期记忆 Agent</strong></p>
-<p>基于 AIRI 的扩展，探索长期记忆、RAG、知识审核与 LoRA 候选数据链路。</p>
-<p><code>Gemma / Ollama</code> <code>Memory</code> <code>RAG</code></p>
-<p><a href="https://iroha-p.github.io/airi-gemma/">项目介绍</a> · <a href="https://github.com/Iroha-P/airi-gemma">扩展仓库</a> · <a href="https://github.com/moeru-ai/airi">AIRI 上游</a></p>
-<br clear="all">
+## 更多作品
 
 <h3>MiniBox</h3>
 <a href="https://iroha-p.github.io/MiniBox/">
@@ -97,6 +120,10 @@ GradLoop 的四个专题，从系统结构逐步展开到检索、工作流与�
 
 GradLoop 公开 Demo 使用合成语料；模型实验结论见[固定评测报告](https://github.com/Iroha-P/gradloop-ragsdk-omni-training/blob/main/docs/stage-b-npu-results-2026-07-29.md)。Fork 与上游扩展单独注明，连通性检查与模型效果分别报告。
 
+## 版本历史
+
+[版本历史](https://iroha-p.github.io/history/) · [米白紫色版](https://iroha-p.github.io/history/cream-purple/) · [固定源码快照](https://github.com/Iroha-P/Iroha-P.github.io/tree/5460a50b876b43fad25f5c81663b7f1f7adb086e)
+
 ## 仓库维护
 
 本仓库承载 GitHub Pages 静态作品集，使用原生 HTML、CSS 和 JavaScript。
@@ -113,7 +140,7 @@ node --check projects/gradloop/script.js
 node --test tests/*.test.cjs
 ```
 
-使用静态 HTTP 服务预览仓库根目录。部署配置、项目索引同步逻辑、内容更新与验证约定见[维护指南](docs/maintenance.md)。
+在根目录运行 `python3 -B .github/scripts/portfolio.py preview`，用浏览器打开终端显示的本机地址。预览只包含已提交的网页和固定历史版本，按 Ctrl+C 停止。请勿直接共享整个仓库目录。部署配置、项目索引同步逻辑、内容更新与验证约定见[维护指南](docs/maintenance.md)。
 
 </details>
 

@@ -1437,7 +1437,7 @@
 /* Responsive mobile & tablet adjustments for Few.io components */
 @media (max-width: 920px) {
   .project-card.few-launch-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
     padding: 24px 16px;
   }
@@ -2789,10 +2789,15 @@ h3 {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+@media (min-width: 921px) {
+  .project-card.few-launch-row {
+    grid-template-columns: 340px minmax(0, 1fr) 44px;
+    gap: 28px 40px;
+    padding: 34px 16px;
+  }
+}
+
 .project-card.few-launch-row {
-  grid-template-columns: 340px minmax(0, 1fr) 44px;
-  gap: 28px 40px;
-  padding: 34px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -4320,6 +4325,23 @@ small,
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 30px 72px rgba(4, 2, 12, 0.62);
+}
+
+.crystal-case[id] { scroll-margin-top: 160px; }
+
+.crystal-case.theme-egagent {
+  --case-glow-a: rgba(234, 142, 49, 0.22);
+  --case-glow-b: rgba(225, 87, 40, 0.14);
+  --case-accent: #ffc578;
+}
+
+.theme-egagent .crystal-media-box video {
+  aspect-ratio: 16 / 9;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101113;
 }
 
 .crystal-case.theme-seame {
@@ -6143,3 +6165,14 @@ header.few-glass-header {
 .eg-story p{line-height:1.95;font-size:16px;margin:15px 0;color:#d2cfe1}
 .eg-story video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#060510;border-radius:18px}
 .eg-access{display:flex;flex-wrap:wrap;gap:0 20px}
+
+/* Dock the mobile AIRI link in the navigation instead of covering content. */
+@media(max-width:760px),(max-height:500px) and (pointer:coarse){
+  .few-subnav-bar{gap:10px;padding-block:5px}
+  .few-subnav-bar .few-industry-select-wrap{min-width:0;flex:1}
+  .few-subnav-bar .few-industry-select{width:100%;min-height:44px}
+  .few-subnav-bar .few-airi-float{position:relative;inset:auto;flex:0 0 44px;width:44px;height:44px;margin-left:auto;box-shadow:none}
+  .few-subnav-bar .airi-float-avatar{width:38px;height:38px}
+  .few-subnav-bar :is(.airi-float-ring,.airi-float-bubble){display:none}
+  header.few-glass-header .gallery-jump{min-height:44px;align-items:center;justify-content:center;box-sizing:border-box}
+}

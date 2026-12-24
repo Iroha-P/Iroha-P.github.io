@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wednesday · 3D 作品集</title>
 <!-- 内容请改 content.js，不需要改这个文件 -->
+<link rel="preload" as="font" type="font/ttf" href="fonts/KodeMono.ttf" crossorigin>
 <script src="content.js?v=dual9"></script>
 <style>
-  @font-face { font-family:'Oxanium'; src:url('fonts/Oxanium.ttf') format('truetype'); font-weight:200 800; font-display:block; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { width:100%; height:100%; background:#03070a; overflow:hidden; color:#eef3f4; font-family:'Oxanium',"SF Mono","Menlo",monospace; }
+  html,body { width:100%; height:100%; background:#03070a; overflow:hidden; color:#eef3f4; font-family:var(--mono); }
   canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   .nav a, .ask { color:inherit; text-decoration:none; }
   .grain { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; opacity:.13; mix-blend-mode:soft-light; }
@@ -39,7 +39,7 @@
 <noscript><meta http-equiv="refresh" content="0;url=../launches.html"></noscript>
 <link rel="stylesheet" href="stage.css">
 <link rel="stylesheet" href="../type.css"><style>:root{--ink:#c7baff}</style></head>
-<body>
+<body class="gallery">
 <canvas id="gl"></canvas>
 
 <svg class="grain"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
@@ -62,9 +62,9 @@
       <div id="stageHint" aria-live="polite"></div><div class="paths"><a id="mainPath"></a><a id="extraPath"></a></div>
     </section>
     <section class="stage-media" aria-label="项目动态展示">
-      <div id="surface"><video muted playsinline loop controls preload="none" aria-label="EGAgent 审核原型演示"></video></div>
+      <div id="surface"><video muted playsinline loop controls preload="none" aria-label="EGAgent 审核原型演示"></video><span id="loadingFilm" role="status" hidden>正在加载演示…</span></div>
       <div class="media-legend">
-        <span id="legend"></span><button id="mode" type="button" hidden></button>
+        <span id="legend"></span><button type="button" id="expandFilm" hidden>⛶ 全屏</button><button id="mode" type="button" hidden></button>
         <div id="phases" aria-label="项目动画阶段" role="group"><button>自动</button><button>线框</button><button>编织</button><button>成品</button></div>
       </div>
     </section>
@@ -340,21 +340,63 @@ const clips=window.SITE.cards;
 const mode=byId('mode');
 let interactive=false;
 const isMovie=i=>!interactive && !!(clips[i]?.film || clips[i]?.id==='egagent');
+const mobileCredit=document.querySelector('.credit').cloneNode(true);
+mobileCredit.className='mobile-credit';
+stage.append(mobileCredit);
+const expandFilm=byId('expandFilm'), loadingFilm=byId('loadingFilm');
+const filmURL=item=>item.film||'../assets/egagent.mp4';
+let warmTimer;
+function prepareMovie(index){
+ clearTimeout(warmTimer);
+ const link=navigator.connection;
+ if(link?.saveData||/2g/.test(link?.effectiveType)||link?.type==='cellular')return;
+ warmTimer=setTimeout(()=>{
+   if(active!==-1||shown!==index||document.hidden||!CARDS[index]._im)return;
+   const src=filmURL(clips[index]);
+   if(movie.getAttribute('src')===src)return;
+   movie.preload='metadata';
+   movie.src=src;
+ },900);
+}
+function setExpanded(on){
+ stage.classList.toggle('enlarged',on);
+ expandFilm.textContent=on?'收起画面':'⛶ 全屏';
+ bounds();
+}
+expandFilm.onclick=async()=>{
+ if(stage.classList.contains('enlarged')){setExpanded(false);return}
+ try{
+   if(movie.webkitSupportsFullscreen && movie.webkitEnterFullscreen){movie.webkitEnterFullscreen();return}
+   if(movie.requestFullscreen){await movie.requestFullscreen();return}
+ }catch{}
+ if(active>=0 && isMovie(active))setExpanded(true);
+};
+movie.addEventListener('playing',()=>loadingFilm.hidden=true);
+movie.addEventListener('waiting',()=>{
+ if(isMovie(active)&&!movie.paused&&!movie.seeking)loadingFilm.hidden=false;
+});
+movie.addEventListener('pause',()=>loadingFilm.hidden=true);
 function showMedia(){
+ clearTimeout(warmTimer);
+ setExpanded(false);
  const item=clips[active], play=isMovie(active);
  mode.hidden=!item.film;
  mode.textContent=play?'分步互动 ↗':'观看短片 ↗';
  stage.classList.toggle('artwork',!play);
  movie.hidden=!play;
+ expandFilm.hidden=!play;
+ loadingFilm.hidden=!play;
  byId('stageHint').textContent='';
  byId('legend').textContent=play&&item.film?'18 秒  /  流程示意':item.legend;
  phase(0);bounds();
  if(play){
    movie.muted=true;
    movie.setAttribute('aria-label',item.name+' · '+(item.film?'流程示意':'审核原型演示'));
-   const src=item.film||'../assets/egagent.mp4';
+   movie.poster=item.image;
+   const src=filmURL(item);
+   movie.preload='auto';
    if(movie.getAttribute('src')!==src||movie.error)movie.src=src;
-   movie.currentTime=0;frameFailed=false;followFrame();updateChapter();movie.play().catch(()=>{});
+   movie.currentTime=0;frameFailed=false;followFrame();updateChapter();movie.play().catch(()=>{if(movie.paused)loadingFilm.hidden=true});
  }else{
    movie.pause();detachFrame();
  }
@@ -421,9 +463,11 @@ function begin(i,write=true){
 }
 function reverse(){
  if(active<0||direction<0)return;
- movie.pause();origin=progress;startTime=performance.now();direction=-1;
+ setExpanded(false);movie.pause();origin=progress;startTime=performance.now();direction=-1;
 }
 function dismiss(){
+ if(document.fullscreenElement||movie.webkitDisplayingFullscreen)return;
+ if(stage.classList.contains('enlarged')){setExpanded(false);return}
  if(active<0||direction<0)return;
  if(history.state?.view===clips[active].id)history.back();
  else {history.replaceState(null,'',location.pathname+'?work='+clips[active].id);reverse()}
@@ -482,6 +526,7 @@ function animateStage(ms){
 }
 
 movie.addEventListener('error',()=>{if(isMovie(active)&&movie.error){
+   expandFilm.hidden=true;loadingFilm.hidden=true;
    if(clips[active].film){interactive=true;showMedia();byId('legend').textContent='视频暂不可用 · 分步互动'}
    else{movie.hidden=true;byId('legend').textContent='录屏暂不可用，可进入官网或试审商品'}
  }});
@@ -627,12 +672,12 @@ function cardCanvas(card){ const a=cardAspect(card), W=a>=1?1100:Math.round(1100
 function titleCanvas(card){ const W=1100,Hh=Math.round(1100*CH/CW), c=document.createElement('canvas'); c.width=W; c.height=Hh; const g=c.getContext('2d');
   g.textAlign='center'; g.fillStyle='#fff'; g.shadowColor='rgba(200,225,255,.9)'; g.shadowBlur=7;
   const words=card.t.split(' '); let lines=[card.t];
-  g.font='400 96px Oxanium,"SF Mono",Menlo,monospace'; try{ g.letterSpacing='2px'; }catch(e){}
+  g.font='400 90px "Kode Mono","SF Mono",Menlo,monospace'; try{ g.letterSpacing='1px'; }catch(e){}
   if(g.measureText(card.t).width>W*.8 && words.length>1){ lines=words.length>2?[words[0],words.slice(1,-1).join(' '),words[words.length-1]]:[words[0],words[1]]; }
-  const lh=104, top=Hh/2-(lines.length*lh)/2+lh*.82+26;
-  for(let k=0;k<2;k++) lines.forEach((ln,i)=>g.fillText(ln,W/2,top+i*lh,W*.85));        // drawn twice for a brighter glow
-  g.font='400 28px Oxanium,"SF Mono",Menlo,monospace'; try{ g.letterSpacing='4px'; }catch(e){}
-  g.shadowBlur=8; g.fillText(card.c,W/2,top-lh-4);
+  const lh=99, top=Hh/2-(lines.length*lh)/2+lh*.82+26;
+  lines.forEach((ln,i)=>g.fillText(ln,W/2,top+i*lh,W*.85));
+  g.font='400 30px "Kode Mono","SF Mono",Menlo,monospace'; try{ g.letterSpacing='3px'; }catch(e){}
+  g.shadowBlur=8; g.fillText(card.c,W/2,top-lh-4,W*.84);
   return c; }
 const rig=new THREE.Group(); scene.add(rig);              // spine + cards move as one body
 const helix=new THREE.Group(); rig.add(helix); rig.add(column); column.position.y=-6.2; column.rotation.y=Q.has('ry')?parseFloat(Q.get('ry')):2.2;
@@ -697,7 +742,7 @@ function warmCards(index){
     im.src=card.img;
   }
 }
-if(document.fonts&&document.fonts.load) Promise.all([document.fonts.load('400 96px Oxanium'),document.fonts.load('400 28px Oxanium')]).then(()=>cards.forEach(c=>{ c.mat.uniforms.tT.value=new THREE.CanvasTexture(titleCanvas(c.card)); })).catch(()=>{});
+if(document.fonts&&document.fonts.load) Promise.all([document.fonts.load('400 90px "Kode Mono"'),document.fonts.load('400 30px "Kode Mono"')]).then(()=>cards.forEach(c=>{ c.mat.uniforms.tT.value?.dispose(); c.mat.uniforms.tT.value=new THREE.CanvasTexture(titleCanvas(c.card)); })).catch(()=>{});
 const rt=new THREE.WebGLRenderTarget(2,2,{depthBuffer:true}); const dbs=new THREE.Vector2();
 const WATER=OPT.water!==false&&!Q.has('nowater'), postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1), quad=new THREE.PlaneGeometry(2,2), V2z=new THREE.Vector2(0,0);
 let flowR=new THREE.WebGLRenderTarget(192,192,{type:THREE.HalfFloatType,depthBuffer:false}), flowW=flowR.clone(), screenTex=null;
@@ -896,7 +941,7 @@ function tick(ms){ const t=ms/1000, dt=Math.min(.05,Math.max(.001,t-last)); last
   clusters.rotation.y=Math.sin(p*.9)*.1; clusters.position.y=Math.sin(p*1.3)*.5;
   clusters.children.forEach(c=>{ c.position.y=Math.sin(t*.45+c.userData.ph)*.14; });
   cam.position.x+=(smx*.55-cam.position.x)*.08; cam.position.y+=(.3-smy*.35-cam.position.y)*.08; cam.lookAt(0,-.05,0);
-  if(cur.dataset.idx!==String(now_i)){ warmCards(now_i);
+  if(cur.dataset.idx!==String(now_i)){ warmCards(now_i);prepareMovie(now_i);
     cur.dataset.idx=now_i;
     cur.textContent=String(now_i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')+'  ·  '+CARDS[now_i].t;
     document.getElementById('prev').disabled=now_i===0;

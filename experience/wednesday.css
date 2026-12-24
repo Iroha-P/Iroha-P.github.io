@@ -1,4 +1,4 @@
-body{font-family:Oxanium,"PingFang SC",sans-serif}
+body{font-family:var(--mono)}
 a{color:inherit;text-decoration:none}
 .identity{position:fixed;top:42px;left:4%;text-shadow:0 1px 9px #000}
 .identity b{display:block;font:italic 36px/1 Georgia,serif;letter-spacing:-1.6px}
