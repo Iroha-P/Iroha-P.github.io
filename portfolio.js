@@ -325,6 +325,7 @@ if (headerEl) {
           <option value="${rootPrefix}cases/minibox.html">06 MiniBox 语音硬件</option>
           <option value="${rootPrefix}cases/code-island.html">07 Code Island</option>
           <option value="${rootPrefix}cases/image-studio.html">08 Image2 Local Studio</option>
+          <option value="${rootPrefix}cases/egagent.html">09 EGAgent</option>
         </select>
       </div>
       <div class="few-subnav-links">

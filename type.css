@@ -1,0 +1,65 @@
+@font-face{font-family:Signal;src:url(experience/fonts/Oxanium.ttf);font-weight:200 800;font-display:swap}
+:root{--tech:Signal,"PingFang SC",sans-serif;--mono:"SFMono-Regular",Menlo,monospace,"PingFang SC"}
+@font-face{font-family:WednesdayCaveat;src:url(experience/fonts/Caveat700.ttf);font-weight:700;font-display:swap}
+body .brand .brand-signature,body .curtain-logo,.identity b{font-family:WednesdayCaveat,Caveat,cursive;font-weight:700;font-style:normal}
+.identity b{font-size:36px;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:left center}
+.identity:hover b{transform:rotate(0deg)}
+.identity{filter:drop-shadow(0 2px 7px #020313)}
+.identity small{font:10px var(--mono);letter-spacing:.14em;margin:6px 2px}
+body .brand-name,.filter,.sw,.nav,.caption small,.ask,.credit,.stage-top,#stageIndex,#scope,.media-legend,.stage-note,.eyebrow,.few-launches-quick{font-family:var(--mono);text-transform:uppercase;letter-spacing:.045em}
+body .art-serif,body .few-launch-row h3,body .case-page>h1{font-family:var(--tech)!important;text-transform:uppercase;font-style:normal!important;font-weight:450!important;letter-spacing:-.025em!important}
+body .case-page>h1{font-size:clamp(30px,4.6vw,75px);line-height:1.14;text-wrap:balance}
+body .case-page>h1 span{font-size:.65em;color:var(--ink)}
+body .case-page>.eyebrow{color:var(--ink);font:12px/1.6 var(--mono);letter-spacing:.07em}
+body .case-page>.eyebrow:before{content:"";display:inline-block;width:22px;height:1px;background:currentColor;vertical-align:middle;margin-right:12px}
+body .case-page h2{font-family:var(--tech);letter-spacing:.015em}
+#stage .dismiss,#stage .paths a{background:none;color:white;border:0;padding:8px 0;border-radius:0;font:13px var(--mono)}
+#stage .paths a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent);text-transform:uppercase}
+#stage .paths a:hover,#stage .dismiss:hover{color:var(--accent)}
+#stage .paths{gap:18px}
+#stage #caseName{font:450 clamp(26px,2.5vw,44px)/1.1 var(--tech);letter-spacing:-.025em;text-transform:uppercase;margin:12px 0}
+#stage #headline{font:500 clamp(15px,1.22vw,21px)/1.55 var(--tech)}
+#stage #blurb{font:14px/1.78 var(--tech);margin:10px 0 14px;color:#e0e5ed}
+#stage #surface{border-radius:0;clip-path:polygon(4% 0,96% 0,100% 6%,100% 94%,96% 100%,4% 100%,0 94%,0 6%)}
+#stage .media-legend{font-size:11px}
+#stage #phases button{border-radius:3px}
+#stage #scope,#stage #stageIndex{font-size:11px}
+@media(min-width:960px) and (min-height:650px){
+ #stage .layout{display:flex;justify-content:center;align-items:center;padding:78px 0 58px}
+ #stage .stage-media{width:min(69vw,119vh);margin-left:10vw}
+ #stage.artwork .stage-media{width:min(65vw,91vh)}
+ #stage .description{position:absolute;z-index:1;left:5vw;bottom:15%;width:min(28vw,410px);text-shadow:0 1px 5px #000}
+ #stage .description:before{content:"";position:absolute;inset:-24% -22% -15% -22%;z-index:-1;background:radial-gradient(ellipse,#030811f5 14%,#040912cc 45%,transparent 72%);pointer-events:none}
+ #stage .media-legend{justify-content:flex-end;gap:24px}
+ #stage .stage-note{bottom:5vh}
+ #stage:not(.artwork) .description{width:21vw;bottom:12%}
+}
+@media(max-width:800px){
+ .identity b{font-size:27px}
+ .identity small{font-size:8px;letter-spacing:.03em}
+ body .brand .brand-name{display:none}
+ body .case-page>h1 span{display:block;margin-top:8px}
+ #stage #caseName{margin:6px 0 8px}
+ #stage #blurb{margin:6px 0;line-height:1.55}
+}
+#stage:not(.artwork) #surface{clip-path:polygon(4% 0,96% 0,100% 6%,100% 100%,0 100%,0 6%)}
+@media(min-width:960px) and (min-height:650px){
+ #stage:not(.artwork) .stage-media{margin-left:25vw;width:min(65vw,119vh)}
+ #stage:not(.artwork) .description{width:22vw;bottom:18%}
+ #stage.artwork #stageHint:empty{min-height:0;margin:0}
+}
+@media(max-width:820px) and (orientation:portrait){
+ #stage .stage-note{position:static;margin:-47px auto 30px}
+ .sw{bottom:calc(45px + env(safe-area-inset-bottom))}
+ .caption{bottom:calc(106px + env(safe-area-inset-bottom))}
+}
+
+#stage #mode{font:13px var(--mono);color:var(--accent);border-bottom:1px solid currentColor;padding:7px 0}
+#stage #mode:hover{color:white}
+#stage.artwork .media-legend:has(#mode:not([hidden])) #legend{display:none}
+@media(max-width:540px){
+ #stage.artwork .media-legend{justify-content:space-between}
+ #stage #mode{font-size:12px}
+ #stage .media-legend{gap:8px}
+ #stage.artwork #phases button{padding:7px}
+}

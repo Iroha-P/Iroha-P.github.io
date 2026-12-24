@@ -12,11 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
+<link rel="stylesheet" href="../type.css"><style>:root{--ink:#94f6be}</style></head>
 <body>
   <a class="skip" href="#case-content">跳到案例内容</a>
   <header class="few-glass-header">
-    <a class="brand" href="../index.html">
+    <a class="brand" aria-label="Wednesday · 首页" href="../index.html">
       <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/247766815?v=4" alt="Iroha-P 头像" width="40" height="40">
       <span class="brand-text"><em class="brand-signature" aria-hidden="true">Wednesday</em><span class="brand-name">Iroha-P · Casebook</span></span>
     </a>
@@ -118,5 +118,15 @@
     <a href="#case-content">回到顶部 ↑</a>
   </footer>
   <script src="../portfolio.js?v=20261209c" defer></script>
-</body>
+<script id="gallery-return">
+    const galleryButton=document.querySelector('header .few-launches-quick');
+    const galleryFrom=new URLSearchParams(location.search).get('from');
+    const item= "gradloop";
+    if(galleryButton && (!item || galleryFrom===item || /^[0-9]+$/.test(galleryFrom||''))){
+      galleryButton.href='../experience/'+(item?'?work='+item+'&back=1':'');
+      galleryButton.textContent='← 3D 作品集';
+      galleryButton.classList.add('gallery-jump');
+      galleryButton.style.cssText='display:inline-flex;font-size:12px;white-space:nowrap;padding:8px 10px';
+    }
+    </script></body>
 </html>

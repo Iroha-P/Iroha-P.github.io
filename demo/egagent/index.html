@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>试审一件商品 · EGAgent</title><link rel="icon" href="../../projects/egagent/mark.svg"><link rel="stylesheet" href="../../projects/egagent/site.css"><link rel="stylesheet" href="demo.css"></head>
+<body><header><div class="wrap bar"><a class="logo" href="../../projects/egagent/"><img src="../../projects/egagent/mark.svg" alt="">EGAgent</a><a href="../../projects/egagent/">← 产品官网</a><a href="../../cases/egagent.html">项目复盘 ↗</a></div></header>
+<main class="wrap">
+<div class="top"><div><div class="label">CASE-001　/　合成样本</div><h1>这件针织衫能标「纯棉」吗？</h1></div><button id="reset">重新试审 ↻</button></div>
+<div class="workspace">
+<section class="viewer"><div class="tabs" role="group" aria-label="切换材料"><button>吊牌</button><button>缝标</button><button>检测报告</button></div>
+<div class="paper"><a id="zoom" target="_blank" rel="noopener"><img id="doc" alt=""></a></div>
+<div class="note"><span id="source"></span><a id="original" target="_blank" rel="noopener">打开原件 ↗</a></div></section>
+<section class="review"><div class="note"><h2>证据核对</h2><span id="count"></span></div>
+<div id="list" aria-live="polite"></div>
+<label for="version">演示规则 · B001</label><select id="version"><option value="2">v2.0　纯棉声明不允许混纺</option><option value="1">v1.0　统一允许 ±5% 偏差</option></select>
+<div id="step"><button id="next">查看下一份材料 →</button></div>
+<div id="judge" hidden><h3>按当前规则，你会怎么处理？</h3><div class="choices"><button>通过</button><button>驳回</button><button>待复核</button></div></div>
+<div id="feedback" role="status"></div>
+</section></div>
+<div class="foot"><span>静态模拟 · 仅展示本案例的预设规则，不上传资料或调用模型。</span><a href="https://github.com/Iroha-P/crossborder-audit-agent/blob/main/rules/apparel/B001-fiber.md">查看规则原文 ↗</a></div>
+</main><script src="demo.js"></script></body></html>

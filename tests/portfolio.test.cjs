@@ -68,14 +68,17 @@ test('the version page links the current homepage and a fixed archive commit', (
   assert.match(history, /米白紫色版（固定存档）/);
   assert.match(history, /href="cream-purple\/">打开米白紫色版/);
   assert.match(history, /github\.com\/Iroha-P\/Iroha-P\.github\.io\/tree\/5460a50b876b43fad25f5c81663b7f1f7adb086e/);
-  assert.equal((history.match(/<article>/g) || []).length, 2);
+  assert.ok(history.includes('href="gemini/"'));
+  assert.ok(history.includes('href="../experience/"'));
+  assert.equal((history.match(/<article>/g) || []).length, 4);
   assert.equal(fs.readdirSync(historyPath, { withFileTypes: true }).some(entry => entry.isDirectory()), false);
 });
 
-test('All 8 projects are ranked by importance without removing any existing project', () => {
+test('All 9 projects are ranked by importance without removing any existing project', () => {
   const additionalProjects = launchesHtml.slice(launchesHtml.indexOf('id="work"'));
   const titles = Array.from(additionalProjects.matchAll(/<h3>(.*?)<\/h3>/g), (match) => match[1]);
-  assert.deepEqual(titles.slice(0, 8), [
+  assert.deepEqual(titles.slice(0, 9), [
+    'EGAgent 跨境商品审核与商家运营',
     'SeaMe AI 电商工具平台', '职航 CareerPilot', 'AIRI Memory Agent', 'GradLoop',
     'MultiModal-QC', 'MiniBox', 'Code Island', 'Image2 Local Studio',
   ]);
@@ -92,9 +95,9 @@ test('GradLoop distinguishes the public synthetic demo from the local model lab'
   assert.match(howIWorkHtml, /https:\/\/github\.com\/Iroha-P\/gradloop-ragsdk-omni-training/);
 });
 
-test('case numbers remain consecutive and all local images exist', () => {
+test('case 09 leads the original eight cases and all local images exist', () => {
   const numbers = Array.from(launchesHtml.matchAll(/class="case-number [^"]+">(\d+)/g), (match) => match[1]);
-  assert.deepEqual(numbers, ['01', '02', '03', '04', '05', '06', '07', '08']);
+  assert.deepEqual(numbers, ['09', '01', '02', '03', '04', '05', '06', '07', '08']);
   for (const pageText of [html, casebookHtml, launchesHtml, howIWorkHtml, aboutHtml]) {
     for (const [, filename] of pageText.matchAll(/<img[^>]+src="(assets\/[^\"]+)"/g)) {
       assert.ok(fs.existsSync(path.join(root, filename)), `Missing image: ${filename}`);
@@ -187,4 +190,18 @@ test('a malformed API payload falls back instead of silently erasing the index',
   await loadRepos();
   assert.match(elements['#repoList'].innerHTML, /MultiModal-QC/);
   assert.match(elements['#repoStatus'].textContent, /内置索引/);
+});
+
+test('both entry points share nine unique projects with playable media paths', () => {
+  const gallery = path.join(root, 'experience');
+  const source = fs.readFileSync(path.join(gallery, 'content.js'), 'utf8');
+  const cards = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}')+1)).cards;
+  assert.equal(cards.length, 9);
+  assert.equal(new Set(cards.map(c=>c.id)).size, 9);
+  for (const card of cards) {
+    assert.ok(launchesHtml.includes('href="experience/#'+card.id+'"'));
+    assert.ok(fs.existsSync(path.join(root,card.casePath)));
+    const film = card.id === 'egagent' ? '../assets/egagent.mp4' : card.film;
+    assert.ok(fs.statSync(path.join(gallery,film)).size > 1024);
+  }
 });
