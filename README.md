@@ -44,9 +44,9 @@
 <p><a href="https://iroha-p.github.io/projects/gradloop/">项目介绍</a> · <a href="https://iroha-p.github.io/demo/gradloop/">公开 Demo</a><br><a href="https://github.com/Iroha-P/gradloop-ragsdk-omni">应用源码</a> · <a href="https://github.com/Iroha-P/gradloop-ragsdk-omni-training">模型实验</a></p>
 <br clear="all">
 
-<h3>CareerPilot</h3>
+<h3>职航 CareerPilot</h3>
 <a href="https://iroha-p.github.io/cases/careerpilot.html">
-  <img src="experience/covers/careerpilot.jpg" align="right" width="32%" alt="CareerPilot 求职训练封面">
+  <img src="assets/careerpilot-interview.png" align="right" width="32%" alt="CareerPilot 模拟面试演示，围绕候选人的项目经历追问">
 </a>
 <p><strong>求职训练</strong></p>
 <p>基于 GradLoop 构建求职流程，用 20 条固定用例检查简历改写是否引入无来源的经历。</p>
