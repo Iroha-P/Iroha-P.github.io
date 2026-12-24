@@ -9,40 +9,71 @@ body .brand .brand-signature,body .curtain-logo,.identity b{font-family:Wednesda
 .gallery :is(.filter,.sw,.nav,.caption small,.ask,.credit,.stage-top,#stageIndex,#scope,.media-legend,.stage-note){font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
 .gallery :is(.sw button,#stage #phases button){font-family:var(--mono);font-weight:400}
 .gallery #cur{font-size:12px;letter-spacing:.035em}
-/* Keep the original resume styles for editorial titles, navigation and project lists. */
-/* Noto Sans SC Medium, limited to the Chinese characters used in both headers. */
+/* Match the Chinese badge beside HOME in the fullscreen menu. */
 @font-face {
   font-family: PortfolioNavSC;
-  src: url("experience/fonts/NavSC.woff2") format("woff2");
-  font-weight: 500;
+  src: url("experience/fonts/NavSC-SemiBold.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
   unicode-range: U+4E00-9FFF;
 }
-:root { --nav-sc: PortfolioNavSC, "PingFang SC", "Microsoft YaHei", sans-serif; }
+.gallery .nav a,
+header.few-glass-header .few-header-actions :is(.resume-home,.gallery-jump),
+.few-menu-links .menu-cn {
+  font-family: PortfolioNavSC, "Noto Sans SC", Manrope, "PingFang SC", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.gallery .nav {
+  padding: 0;
+  gap: 10px;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+.gallery .nav .ln { display: none; }
 .gallery .nav a,
 header.few-glass-header .few-header-actions :is(.resume-home,.gallery-jump) {
-  font-weight: 500;
-  font-size: 14px;
-  line-height: 1.4;
-  letter-spacing: .045em;
-  font-synthesis: none;
+  position: relative;
+  isolation: isolate;
+  padding: 0 11px;
+  border: 0;
+  background: none;
+  color: #fff;
+  line-height: 44px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: color .2s;
 }
-.gallery .nav a { font-family: "Kode Mono", var(--nav-sc); }
-header.few-glass-header .few-header-actions :is(.resume-home,.gallery-jump) {
-  font-family: Manrope, var(--nav-sc);
+/* The visible label is 26px high, with a larger touch target. */
+.gallery .nav a::before,
+header.few-glass-header :is(.resume-home,.gallery-jump)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9px 0;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  transition: border-color .2s;
+}
+.gallery .nav a::before {
+  background: linear-gradient(#ffffff10,#ffffff10), #050917dc;
+}
+.gallery .nav a:hover::before,
+header.few-glass-header .few-header-actions :is(.resume-home,.gallery-jump):hover::before {
+  border-color: rgba(255,255,255,.65);
 }
 @media(max-width:700px) {
-  .gallery .nav a,
-  header.few-glass-header .few-header-actions :is(.resume-home,.gallery-jump) {
-    font-size: 13px;
-    letter-spacing: .025em;
-  }
+  .gallery .nav { gap: 6px; }
+  .gallery .nav a { padding-inline: 9px; }
 }
 @media(max-width:360px) {
   .gallery .nav a,
   header.few-glass-header .few-header-actions :is(.resume-home,.gallery-jump) {
+    padding-inline: 6px;
     font-size: 12px;
-    letter-spacing: 0;
   }
 }
 

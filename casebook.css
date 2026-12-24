@@ -6155,7 +6155,6 @@ header.few-glass-header {
   header.few-glass-header:has(.gallery-jump) .brand-signature {font-size:21px!important}
   header.few-glass-header:has(.gallery-jump) .brand-avatar {display:none!important}
   header.few-glass-header:has(.gallery-jump) .few-header-actions {gap:6px!important;flex:0 0 auto!important}
-  header.few-glass-header .gallery-jump {padding:6px 8px!important}
 }
 .eg-latest{display:inline-flex;gap:10px;align-items:center;color:#a8f6e9;font-size:clamp(12px,1.1vw,15px);margin-top:18px;line-height:1.6;font-weight:650}
 .eg-latest span{font:700 10px Manrope,sans-serif;letter-spacing:.12em;border:1px solid #85ebcf75;border-radius:5px;padding:3px 6px}
