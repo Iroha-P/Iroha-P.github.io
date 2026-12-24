@@ -9,7 +9,7 @@
 <script src="content.js?v=dual9"></script>
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { width:100%; height:100%; background:#03070a; overflow:hidden; color:#eef3f4; font-family:var(--mono); }
+  html,body { overscroll-behavior-x:contain; width:100%; height:100%; background:#03070a; overflow:hidden; color:#eef3f4; font-family:var(--mono); }
   canvas#gl { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   .nav a, .ask { color:inherit; text-decoration:none; }
   .grain { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; opacity:.13; mix-blend-mode:soft-light; }
@@ -37,8 +37,8 @@
 <link rel="stylesheet" href="wednesday.css">
 <link rel="icon" href="data:,">
 <noscript><meta http-equiv="refresh" content="0;url=../launches.html"></noscript>
-<link rel="stylesheet" href="stage.css">
-<link rel="stylesheet" href="../type.css"><style>:root{--ink:#c7baff}</style></head>
+<link rel="stylesheet" href="stage.css?v=nav2">
+<link rel="stylesheet" href="../type.css?v=nav2"><style>:root{--ink:#c7baff}</style></head>
 <body class="gallery">
 <canvas id="gl"></canvas>
 
@@ -69,7 +69,7 @@
       </div>
     </section>
   </div>
-  <div class="stage-note">滚动或按 ESC 返回作品集</div>
+  <div class="stage-note">点击关闭或按 Esc 返回作品集</div>
 </dialog>
 <script src="vendor/three.js"></script>
 <script src="model/spine.js"></script>
@@ -433,7 +433,7 @@ phaseButtons.forEach((btn,k)=>btn.onclick=()=>phase(k));
 function begin(i,write=true){
  if(active!==-1||leaving)return;
  const data=clips[i];
- stage.querySelector('.stage-note').textContent=matchMedia('(pointer: coarse)').matches?'滑动或点击关闭返回作品集':'滚动或按 ESC 返回作品集';
+ stage.querySelector('.stage-note').textContent=matchMedia('(pointer: coarse)').matches?'点击右上角关闭，返回作品集':'点击关闭或按 Esc 返回作品集';
  active=i;target=gStart=i;idle=0;hold=0;drag=null;hoverFront=false;restoreFocus=document.activeElement;
  interactive=false;
  stage.dataset.project=data.id;
@@ -478,25 +478,14 @@ addEventListener('popstate',()=>{if(active>=0)reverse();else if(itemAt(history.s
 addEventListener('pageshow',e=>{if(e.persisted&&isMovie(active))movie.play().catch(()=>{})});
 addEventListener('resize',bounds);stage.addEventListener('scroll',bounds);
 new ResizeObserver(bounds).observe(surface);
-let lastWheel=0,delta=0,touchStart=null;
-addEventListener('wheel',e=>{
- const now=performance.now();
- if(active<0 && now>settle && (!lastWheel||now-lastWheel>180))return;
- e.stopImmediatePropagation();
- if(active<0){lastWheel=now;return}
- if(direction!==0||stage.scrollHeight>stage.clientHeight+2||e.ctrlKey)return;
- if(now-lastWheel>200)delta=0;
- lastWheel=now;delta+=Math.abs(e.deltaY)*(e.deltaMode===1?28:1);
- if(delta>42)dismiss();
-},{capture:true,passive:true});
-stage.addEventListener('touchstart',e=>{touchStart=e.target===movie?null:e.touches[0].clientY},{passive:true});
-stage.addEventListener('touchend',e=>{if(touchStart!==null&&Math.abs(e.changedTouches[0].clientY-touchStart)>72&&direction===0&&stage.scrollHeight<=stage.clientHeight+2)dismiss()});
+// Scrolling belongs to the open dialog. Ignore residual trackpad inertia after closing.
+let lastWheel=0;
 addEventListener('keydown',e=>{if(active>=0&&e.target!==movie&&e.key==='Escape'){e.preventDefault();dismiss()}},true);
 function animateStage(ms){
  if(active<0)return;
  if(direction!==0){
    progress=clamp(origin+(ms-startTime)*direction/(direction>0?1060:880),0,1);
-   if(progress===1&&direction>0){direction=0;delta=0}
+   if(progress===1&&direction>0){direction=0}
    if(progress===0&&direction<0){
      cards[active].mat.uniforms.uTrip.value=0; cards[active].mat.uniforms.uPhase.value=-1;
      if(isMovie(active))detachFrame();active=-1;direction=0;settle=performance.now()+260;
@@ -895,7 +884,15 @@ const N=CARDS.length; let p=Math.max(0,Math.min(N-1,Number(Q.get('p'))||0)), tar
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b), cur=document.getElementById('cur');
 function go(i){ warmCards(clamp(i,0,N-1)); target=clamp(i,0,N-1); gStart=target; idle=0; }
 // continuous scroll with inertia: about 1000 px of wheel travel per card, no snapping while the hand is moving
-addEventListener('wheel',e=>{ const k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1, d=(e.deltaY+e.deltaX)*k, now=performance.now(); if(now-idle>300) gStart=Math.round(target); target=clamp(target+d*.0024*OPT.scrollSpeed,-.15,N-1+.15); idle=now; },{passive:true});
+addEventListener('wheel',e=>{
+ const time=performance.now();
+ if(active>=0 || time<settle || (lastWheel && time-lastWheel<180)){
+   lastWheel=time;
+   return;
+ }
+ lastWheel=0;
+ if(e.ctrlKey)return;
+ const k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1, d=(e.deltaY+e.deltaX)*k, now=time; if(now-idle>300) gStart=Math.round(target); target=clamp(target+d*.0024*OPT.scrollSpeed,-.15,N-1+.15); idle=now; },{passive:true});
 let drag=null, revealIdx=-1, hoverFront=false; const V3=new THREE.Vector3();
 function frontHit(x,y){ const c=cards[clamp(Math.round(p),0,N-1)]; let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ V3.set(sx*CW/2,sy*CH/2,0); c.grp.localToWorld(V3); V3.project(cam); const px=(V3.x*.5+.5)*innerWidth, py=(-V3.y*.5+.5)*innerHeight; x0=Math.min(x0,px); x1=Math.max(x1,px); y0=Math.min(y0,py); y1=Math.max(y1,py); } return x>x0&&x<x1&&y>y0&&y<y1; }
 addEventListener('pointerdown',e=>{ if(active<0&&e.target===cv){ drag={y:e.clientY,x:e.clientX,t:target,moved:false}; gStart=Math.round(target); } });

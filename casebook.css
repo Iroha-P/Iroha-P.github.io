@@ -6155,7 +6155,7 @@ header.few-glass-header {
   header.few-glass-header:has(.gallery-jump) .brand-signature {font-size:21px!important}
   header.few-glass-header:has(.gallery-jump) .brand-avatar {display:none!important}
   header.few-glass-header:has(.gallery-jump) .few-header-actions {gap:6px!important;flex:0 0 auto!important}
-  header.few-glass-header .gallery-jump {font-size:11px!important;padding:6px 8px!important}
+  header.few-glass-header .gallery-jump {padding:6px 8px!important}
 }
 .eg-latest{display:inline-flex;gap:10px;align-items:center;color:#a8f6e9;font-size:clamp(12px,1.1vw,15px);margin-top:18px;line-height:1.6;font-weight:650}
 .eg-latest span{font:700 10px Manrope,sans-serif;letter-spacing:.12em;border:1px solid #85ebcf75;border-radius:5px;padding:3px 6px}
@@ -6175,4 +6175,25 @@ header.few-glass-header {
   .few-subnav-bar .airi-float-avatar{width:38px;height:38px}
   .few-subnav-bar :is(.airi-float-ring,.airi-float-bubble){display:none}
   header.few-glass-header .gallery-jump{min-height:44px;align-items:center;justify-content:center;box-sizing:border-box}
+}
+
+/* Keep the two portfolio destinations visible at every viewport width. */
+header.few-glass-header .resume-home,
+header.few-glass-header .gallery-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+header.few-glass-header .resume-home {
+  padding: 0 8px;
+  color: inherit;
+  font-size: 14px;
+}
+header.few-glass-header .resume-home:hover { color: #72f2d6; }
+@media (max-width: 400px) {
+  header.few-glass-header .resume-home { padding: 0 3px; font-size: 13px; }
+  header.few-glass-header:has(.gallery-jump) .brand-signature { font-size: 17px!important; }
 }

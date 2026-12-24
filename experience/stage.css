@@ -4,8 +4,8 @@
 #stage :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 #stage .stage-top,#stage .paths,#stage .media-legend,#stage #phases{display:flex;align-items:center;gap:16px}
 #stage .stage-top,#stage .media-legend{justify-content:space-between}
-.stage-top{position:absolute;top:5vh;left:5vw;right:5vw;letter-spacing:.15em;font-size:13px}
-#stage .dismiss{padding:10px 20px;border-radius:40px;border:1px solid #ffffff55;background:#04061170}
+.stage-top{position:fixed;z-index:3;pointer-events:none;top:5vh;left:5vw;right:5vw;letter-spacing:.15em;font-size:13px}
+#stage .dismiss{pointer-events:auto;padding:10px 20px;border-radius:40px;border:1px solid #ffffff55;background:#04061170}
 .layout{width:90vw;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 59%;gap:5%;align-items:center;min-height:100%;padding:100px 0}
 #scope,#stageIndex{color:var(--accent);letter-spacing:.16em;font-size:12px}
 #scope:before{display:inline-block;content:'';height:6px;width:6px;background:currentColor;border-radius:50%;box-shadow:0 0 13px currentColor;margin:0 12px 1px 0}

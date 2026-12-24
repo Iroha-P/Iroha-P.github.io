@@ -8,11 +8,11 @@
   <meta name="description" content="面向陪伴对话的长期记忆策略与工程实现：本人独立开发记忆提取、审核与冲突纠错模块，将事实记忆与角色行为解耦。">
   <link rel="icon" href="https://avatars.githubusercontent.com/u/247766815?v=4">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../casebook.css?v=20261209c">
+  <link rel="stylesheet" href="../casebook.css?v=nav2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../type.css"><style>:root{--ink:#ffafe4}</style></head>
+<link rel="stylesheet" href="../type.css?v=nav2"><style>:root{--ink:#ffafe4}</style></head>
 <body>
   <a class="skip" href="#case-content">跳到案例内容</a>
   <header class="few-glass-header">
@@ -21,7 +21,8 @@
       <span class="brand-text"><em class="brand-signature" aria-hidden="true">Wednesday</em><span class="brand-name">Iroha-P · Casebook</span></span>
     </a>
     <div class="few-header-actions">
-      <a class="few-launches-quick" href="../index.html#airi">← 返回首页 AIRI</a>
+      <a class="resume-home" href="../">首页</a>
+      <a class="few-launches-quick gallery-jump" href="../experience/">3D 作品集</a>
       <button type="button" class="few-menu-toggle" aria-expanded="false" aria-controls="few-fullscreen-menu" aria-label="打开全屏主菜单">
         <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
       </button>
@@ -122,11 +123,9 @@
     const galleryButton=document.querySelector('header .few-launches-quick');
     const galleryFrom=new URLSearchParams(location.search).get('from');
     const item= "airi";
-    if(galleryButton && (!item || galleryFrom===item || /^[0-9]+$/.test(galleryFrom||''))){
+    if(galleryButton && (galleryFrom===item || /^[0-9]+$/.test(galleryFrom||''))){
       galleryButton.href='../experience/'+(item?'?work='+item+'&back=1':'');
-      galleryButton.textContent='← 3D 作品集';
-      galleryButton.classList.add('gallery-jump');
-      galleryButton.style.cssText='display:inline-flex;font-size:12px;white-space:nowrap;padding:8px 10px';
+      galleryButton.title='回到该项目的 3D 封面';
     }
     </script></body>
 </html>
