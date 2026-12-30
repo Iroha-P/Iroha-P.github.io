@@ -203,16 +203,43 @@ test('a malformed API payload falls back instead of silently erasing the index',
   assert.match(elements['#repoStatus'].textContent, /内置索引/);
 });
 
-test('both entry points share nine unique projects with playable media paths', () => {
+test('both entry points share nine unique projects with playable media paths and one distinct internship exhibit', () => {
   const gallery = path.join(root, 'experience');
   const source = fs.readFileSync(path.join(gallery, 'content.js'), 'utf8');
   const cards = JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}')+1)).cards;
-  assert.equal(cards.length, 9);
-  assert.equal(new Set(cards.map(c=>c.id)).size, 9);
-  for (const card of cards) {
+  assert.equal(cards.length, 10);
+  assert.equal(new Set(cards.map(c=>c.id)).size, 10);
+  const roles = cards.filter(card => card.kind === 'experience');
+  assert.equal(roles.length, 1);
+  const dewu = roles[0];
+  assert.equal(dewu.id, 'dewu');
+  assert.equal(dewu.link, '../about.html#dewu-experience');
+  assert.ok(fs.existsSync(path.join(gallery, dewu.image)));
+  assert.ok(aboutHtml.includes('id="dewu-experience"'));
+  assert.ok(aboutHtml.includes('href="experience/#dewu"'));
+  assert.ok(dewu.legend.includes('非业务截图'));
+  assert.ok(!dewu.film);
+  const projects = cards.filter(card => card.kind !== 'experience');
+  assert.equal(projects.length, 9);
+  for (const card of projects) {
     assert.ok(launchesHtml.includes('href="experience/#'+card.id+'"'));
     assert.ok(fs.existsSync(path.join(root,card.casePath)));
     const film = card.id === 'egagent' ? '../assets/egagent.mp4' : card.film;
     assert.ok(fs.statSync(path.join(gallery,film)).size > 1024);
+  }
+});
+
+
+test('Dewu appears as an ongoing role, while both main marquee tracks repeat the same sequence', () => {
+  assert.match(html, /当前实习 · 得物/);
+  assert.match(aboutHtml, /得物 · AI 产品运营实习生/);
+  assert.match(aboutHtml, /2026\.12 – 至今/);
+  for (const name of ['endorse-track', 'few-marquee-track']) {
+    const start=html.indexOf('class="'+name+'"');
+    const segment=html.slice(start, html.indexOf('</div>',start));
+    const items=Array.from(segment.matchAll(/<span class="endorse-item">.*?<\/span>|<span>.*?<\/span>/g), m=>m[0]);
+    assert.ok(items.length > 0 && items.length%2===0);
+    assert.deepEqual(items.slice(0, items.length/2), items.slice(items.length/2));
+    assert.ok(items.some(item=>/得物|DEWU/.test(item)));
   }
 });

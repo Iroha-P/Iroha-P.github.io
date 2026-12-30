@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 808" width="1100" height="808" role="img" aria-labelledby="t d">
+  <title id="t">Dewu internship — commerce opportunity concept</title>
+  <desc id="d">An original abstract illustration of three transparent data panes, labelled filter, match and estimate. It is not a company interface, logo or business-data screenshot.</desc>
+  <defs>
+    <linearGradient id="bg" x1=".02" y1=".04" x2="1" y2="1">
+      <stop stop-color="#071a25"/><stop offset=".44" stop-color="#0f172d"/><stop offset="1" stop-color="#060a16"/>
+    </linearGradient>
+    <radialGradient id="glowA"><stop stop-color="#21b9af" stop-opacity=".46"/><stop offset="1" stop-color="#21b9af" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB"><stop stop-color="#8268e0" stop-opacity=".38"/><stop offset="1" stop-color="#8268e0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1=".1" y1="0" x2=".95" y2="1">
+      <stop stop-color="#b8f9f4" stop-opacity=".35"/><stop offset=".2" stop-color="#318b9e" stop-opacity=".22"/>
+      <stop offset=".64" stop-color="#161e36" stop-opacity=".88"/><stop offset="1" stop-color="#8295d0" stop-opacity=".36"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a2fff1"/><stop offset=".4" stop-color="#59a7c0" stop-opacity=".45"/><stop offset=".72" stop-color="#8b83e4" stop-opacity=".32"/><stop offset="1" stop-color="#7ceee6"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#739da8" stop-opacity=".58"/><stop offset=".3" stop-color="#243d54" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#080d1c" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#68eadb" stop-opacity=".14"/><stop offset=".48" stop-color="#a9fff3"/><stop offset="1" stop-color="#7770db" stop-opacity=".25"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#a2d3d5" stroke-opacity=".08" stroke-width="1"/></pattern>
+    <pattern id="fine" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 11.5h12" stroke="#c2e9eb" stroke-opacity=".055"/></pattern>
+    <filter id="shadow" x="-45%" y="-40%" width="190%" height="190%"><feDropShadow dx="0" dy="21" stdDeviation="24" flood-opacity=".56" flood-color="#000b13"/></filter>
+    <filter id="light" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="pane">
+      <rect width="240" height="260" rx="20" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+      <rect x="6" y="6" width="228" height="248" rx="15" fill="url(#fine)" stroke="#b5eeef" stroke-opacity=".15"/>
+      <path d="M15 48v-15q0-17 18-17h172" stroke="#d9fffa" stroke-opacity=".62" stroke-width="2.2" fill="none"/>
+      <path d="M225 211v17q0 17-18 17H42" stroke="#73d6e4" stroke-opacity=".38" stroke-width="1.6" fill="none"/>
+      <circle cx="210" cy="30" r="3.5" fill="#90ffe6" filter="url(#light)"/>
+      <path d="M24 207h192" stroke="#a2e9e7" stroke-opacity=".2"/>
+      <path d="M31 225h48m7 0h24" stroke="#9bc8d0" stroke-opacity=".38" stroke-width="1.7"/>
+    </g>
+  </defs>
+  <rect width="1100" height="808" fill="url(#bg)"/>
+  <ellipse cx="195" cy="230" rx="480" ry="380" fill="url(#glowA)"/>
+  <ellipse cx="895" cy="515" rx="495" ry="405" fill="url(#glowB)"/>
+  <g transform="translate(60 96) skewY(-12)" opacity=".72"><rect width="990" height="620" fill="url(#grid)"/></g>
+  <g fill="none" stroke="#95d1db" stroke-opacity=".10">
+    <ellipse cx="550" cy="472" rx="458" ry="250"/><ellipse cx="550" cy="472" rx="392" ry="211"/><ellipse cx="550" cy="472" rx="326" ry="174"/>
+    <path d="M100 568 958 368M132 641 990 441M76 493 934 293" stroke-dasharray="3 10"/>
+  </g>
+  <g font-family="Menlo,monospace" font-size="15" letter-spacing="3" fill="#d9fcf8">
+    <text x="64" y="64" fill-opacity=".72">PUBLIC ROLE SNAPSHOT</text><text x="1036" y="64" text-anchor="end" fill-opacity=".7">12.2026 / PRESENT</text>
+    <path d="M64 82h116M920 82h116" stroke="#7defdf" stroke-opacity=".42"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M101 562 826 395l176 128-716 182Z" fill="#0c202b" stroke="#5e9ba4" stroke-opacity=".45" stroke-width="2"/>
+    <path d="m101 562 185 143 716-182v15L285 721 101 579Z" fill="url(#steel)" stroke="#6e98a9" stroke-opacity=".32" stroke-width="1.5"/>
+    <path d="M129 570 811 414 970 526 286 686Z" fill="url(#glass)" stroke="#c0e9ed" stroke-opacity=".44"/>
+    <path d="M160 579 815 429 939 520 286 672Z" fill="url(#grid)" opacity=".62"/>
+  </g>
+  <path d="M204 506C294 510 317 475 415 455S565 432 666 399s141-45 219-50" stroke="#8df4e6" stroke-opacity=".17" stroke-width="11" fill="none" filter="url(#light)"/>
+  <path d="M204 506C294 510 317 475 415 455S565 432 666 399s141-45 219-50" stroke="url(#signal)" stroke-width="2.5" fill="none" stroke-dasharray="12 6"/>
+  <!-- Three independent translucent wafers: conceptual, not measured analytics. -->
+  <g transform="translate(129 267) skewY(-12)" filter="url(#shadow)">
+    <use href="#pane"/>
+    <g stroke="#aef9e9" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="none" filter="url(#light)">
+      <path d="M64 78h108l-44 52v39l-20 10v-49Z"/>
+      <path d="M72 58h90" stroke-opacity=".4"/><path d="M48 194h140" stroke-width="2" stroke-opacity=".35"/>
+    </g>
+    <text x="120" y="248" font-size="15" letter-spacing="4" font-family="Menlo,monospace" fill="#c9f8ee" text-anchor="middle">FILTER</text>
+  </g>
+  <g transform="translate(430 197) skewY(-12)" filter="url(#shadow)">
+    <use href="#pane"/>
+    <g fill="none" stroke="#a4f1f8" stroke-width="4" stroke-linecap="round" filter="url(#light)">
+      <rect x="49" y="71" width="79" height="79" rx="15" transform="rotate(-8 88 110)"/>
+      <rect x="112" y="104" width="79" height="79" rx="15" transform="rotate(8 151 143)"/>
+      <path d="M94 137l24 20 38-45" stroke="#dcfff6" stroke-width="5"/>
+    </g>
+    <text x="120" y="248" font-size="15" letter-spacing="4" font-family="Menlo,monospace" fill="#c9f8ee" text-anchor="middle">MATCH</text>
+  </g>
+  <g transform="translate(731 126) skewY(-12)" filter="url(#shadow)">
+    <use href="#pane"/>
+    <g fill="none" stroke="#aef9e9" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" filter="url(#light)">
+      <rect x="64" y="64" width="112" height="117" rx="13"/>
+      <path d="M82 90h76M84 120h15m18 0h16m16 0h9M84 144h15m18 0h16m16 0h9M84 165h15m18 0h16m16 0h9"/>
+    </g>
+    <text x="120" y="248" font-size="15" letter-spacing="3" font-family="Menlo,monospace" fill="#c9f8ee" text-anchor="middle">ESTIMATE</text>
+  </g>
+  <g fill="#acfff0" filter="url(#light)">
+    <circle cx="204" cy="506" r="4"/><circle cx="415" cy="455" r="4"/><circle cx="666" cy="399" r="4"/><circle cx="885" cy="349" r="4"/>
+  </g>
+  <g font-family="Menlo,monospace" font-size="13" letter-spacing="2.5" fill="#d4edee" fill-opacity=".62">
+    <text x="64" y="760">OPPORTUNITY DISCOVERY / CONCEPTUAL</text>
+    <text x="1036" y="760" text-anchor="end">NO BUSINESS DATA</text>
+  </g>
+  <rect x="2" y="2" width="1096" height="804" rx="24" fill="none" stroke="#d1f0f4" stroke-opacity=".12" stroke-width="2"/>
+</svg>

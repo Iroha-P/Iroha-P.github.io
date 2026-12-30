@@ -22,6 +22,10 @@ window.SITE={
         "label": "AI 产品"
       },
       {
+        "key": "experience",
+        "label": "实习履历"
+      },
+      {
         "key": "agent",
         "label": "智能体"
       },
@@ -71,6 +75,44 @@ window.SITE={
       "role": "NEW · CROSS-BORDER AUDIT",
       "source": "用包装原图解释主型号与兼容型号的差别，让运营人员能复核驳回原因、答复商家并追踪重复问题。",
       "engineering": "审核台展示图片证据与规则轨迹，运营台关联工单、补件版本和 SQL 周报。演示使用确定性审核与模板分诊。"
+    },
+    {
+      "client": "COMMERCE OPS / INTERNSHIP",
+      "title": "DEWU",
+      "category": "experience",
+      "image": "covers/dewu.svg",
+      "color": "#1ab7a7",
+      "link": "../about.html#dewu-experience",
+      "summary": "当前实习 · 得物 AI 产品运营 · 2026.12 至今",
+      "id": "dewu",
+      "kind": "experience",
+      "name": "得物 · Dewu",
+      "accent": "#6ef5da",
+      "scope": "AI PRODUCT OPERATIONS / 2026.12 – PRESENT",
+      "heading": "从电商商机发现理解真实业务需求",
+      "text": "目前参与商机发现相关工作，关注商品信息筛选、匹配分析与利润测算口径，学习业务流程并梳理优化机会。",
+      "legend": "履历可视化 · 概念示意（非业务截图）",
+      "main": "查看实习履历 ↗",
+      "extra": "个人主页 →",
+      "url": "../",
+      "steps": [
+        "筛选",
+        "匹配",
+        "测算"
+      ],
+      "casePath": "about.html",
+      "caseTitle": "得物 AI 产品运营实习生",
+      "domain": "experience",
+      "art": 10,
+      "number": "EXP",
+      "role": "INTERNSHIP · AI PRODUCT OPERATIONS",
+      "source": "得物实习（2026.12–至今）：参与商机发现，关注电商商品信息筛选、匹配分析、利润测算口径与流程梳理。",
+      "engineering": "公开履历展品，不展示公司内部界面、数据、工具或项目成果。",
+      "notes": [
+        "关注商品信息与筛选口径，理解商机发现的业务需求。",
+        "学习商品匹配判断与相关数据核对。",
+        "学习利润测算口径，梳理待验证的流程优化机会。"
+      ]
     },
     {
       "client": "AI COMMERCE",

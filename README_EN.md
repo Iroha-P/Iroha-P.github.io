@@ -13,7 +13,9 @@
 
 </div>
 
-The [résumé site](https://iroha-p.github.io/) explains the problem, design decisions and testing behind each project. The [3D portfolio](https://iroha-p.github.io/experience/) features demos of all nine.
+The [résumé site](https://iroha-p.github.io/) explains the problem, design decisions and testing behind each project. The [3D portfolio](https://iroha-p.github.io/experience/) features all nine project demos and a current internship exhibit.
+
+**Current internship: Dewu | AI Product Operations Intern (Dec 2026–present).** Supporting e-commerce opportunity discovery and learning product-information screening, matching analysis, profit-estimation definitions, and workflow review. [Experience](https://iroha-p.github.io/about.html#dewu-experience) · [3D experience exhibit](https://iroha-p.github.io/experience/#dewu).
 
 [Featured](#featured) · [Engineering](#engineering) · [More](#more)
 

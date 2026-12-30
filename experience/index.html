@@ -6,7 +6,7 @@
 <title>Wednesday · 3D 作品集</title>
 <!-- 内容请改 content.js，不需要改这个文件 -->
 <link rel="preload" as="font" type="font/ttf" href="fonts/KodeMono.ttf" crossorigin>
-<script src="content.js?v=dual9"></script>
+<script src="content.js?v=dewu20261230"></script>
 <style>
   * { box-sizing:border-box; margin:0; padding:0; }
   html,body { overscroll-behavior-x:contain; width:100%; height:100%; background:#03070a; overflow:hidden; color:#eef3f4; font-family:var(--mono); }
@@ -97,6 +97,7 @@ void main(){
   if(uArt==7.)pos+=surge*vec2(.08,.25*sin(9.*t));
   if(uArt==8.)pos+=surge*vec2(-.24*axis.x,.5*axis.y);
   if(uArt==9.)pos+=surge*vec2(.48*axis.y,.26*axis.x);
+  if(uArt==10.)pos+=surge*vec2(.24*axis.y,-.12*axis.x);
   gl_Position=vec4(pos,mix(a.z/a.w,-.92,t),1.);
 }`;
 const artGLSL = `
@@ -250,6 +251,23 @@ vec3 projectFX(vec3 base,vec2 v,float time){
 vec3 coverLight(vec3 base,vec2 st){
   float time=uTime;
   vec2 v=vec2(st.x,1.-st.y);
+  if(uArt>9.5){
+    // Dewu internship: abstract transparent data panes and gentle stage highlights.
+    // No actual business screens, figures or company data appear in this artwork.
+    float stepPos=uPhase<0.?fract(time/8.):clamp(uPhase,0.,.999);
+    float state=floor(stepPos*3.);
+    for(int j=0;j<3;j++){
+      float k=float(j);
+      vec2 center=vec2(.21+.29*k,.51-.08*k);
+      vec2 d=v-center; d.x*=1.36;
+      float focus=state==k?1.:.2;
+      float ring=fract(time*.34+k*.3);
+      base+=vec3(.11,.82,.70)*focus*(.10*halo(d,.075)+.24*lineLight(length(d)-.035-.11*ring,.003)*(1.-ring));
+      float beam=fract(v.y+.24*v.x-time*.17+k*.23)-.5;
+      base+=vec3(.13,.65,.73)*focus*halo(d,.13)*lineLight(beam,.005)*.25;
+    }
+    return base*(1.+.09*uHover);
+  }
   if(uArt>2.5)return projectFX(base,v,time)*(1.+.11*uHover);
   if(uArt<.5)return base;
   if(uArt<1.5){
@@ -350,6 +368,7 @@ function prepareMovie(index){
  clearTimeout(warmTimer);
  const link=navigator.connection;
  if(link?.saveData||/2g/.test(link?.effectiveType)||link?.type==='cellular')return;
+ if(!clips[index]?.film && clips[index]?.id!=='egagent')return;
  warmTimer=setTimeout(()=>{
    if(active!==-1||shown!==index||document.hidden||!CARDS[index]._im)return;
    const src=filmURL(clips[index]);
@@ -414,7 +433,10 @@ mode.onclick=()=>{
  interactive=!interactive;showMedia();
 };
 const itemAt=key=>clips.findIndex(c=>c.id===key);
-const destination=(i,url)=>url+(url.includes('?')?'&':'?')+'from='+clips[i].id;
+const destination=(i,url)=>{
+ const [path, ...anchor]=url.split('#');
+ return path+(path.includes('?')?'&':'?')+'from='+clips[i].id+(anchor.length?'#'+anchor.join('#'):'');
+};
 let active=-1, progress=0, direction=0, startTime=0, origin=0, settle=0, restoreFocus;
 const rect=new THREE.Vector4(), phaseButtons=[...stage.querySelectorAll('#phases button')];
 function bounds(){
@@ -441,7 +463,7 @@ function begin(i,write=true){
  byId('stageHint').textContent='';
  stage.style.setProperty('--accent',data.accent);
  stage.style.setProperty('--fade',0);
- byId('stageIndex').textContent='0'+(i+1)+'　/　PROJECT PREVIEW';
+ byId('stageIndex').textContent=String(i+1).padStart(2,'0')+'　/　'+(data.kind==='experience'?'EXPERIENCE':'PROJECT PREVIEW');
  byId('scope').textContent=data.scope;
  byId('caseName').textContent=data.name;
  byId('headline').textContent=data.heading;
@@ -814,11 +836,16 @@ vec3 surround(vec3 scene,float surge){
    float packet=fract(x*1.8-t*(.12+rate*.3)+rate*9.);
    pattern=step(.59,rate)*step(.84,packet)*stroke(fract(y*48.)-.5,.07);
    warp=.055*rate;
- }else{ // Image2: contact sheet tiles
+ }else if(uKind<9.5){ // Image2: contact sheet tiles
    vec2 tile=p*vec2(5.,6.);
    float l=grain(floor(tile));
    warp=.08*l;
    pattern=.23*(.5+.5*sin(6.*l+t))*(1.-smoothstep(.46,.49,max(abs(fract(tile.x)-.5),abs(fract(tile.y)-.5))));
+ }else{ // Dewu: quiet data lanes and subtle scanning ridges.
+   float lane=fract((y+.23*x)*11.)-.5;
+   float scan=fract(x*.65-t*.12)-.5;
+   pattern=.16*stroke(lane,.028)+.38*stroke(scan,.012)*(.25+.75*step(.63,grain(vec2(floor(y*55.),2.))));
+   warp=.012*sin(x*9.+t)*stroke(lane,.05);
  }
  // Stretch the existing art outwards. Keep central details and controls clear.
  vec2 ray=local/max(1.,2.*max(abs(local.x),abs(local.y)));

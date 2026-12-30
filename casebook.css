@@ -4721,6 +4721,7 @@ small,
   display: flex;
   width: max-content;
   gap: 38px;
+  padding-inline-end: 38px;
   animation: fewSignatureMarquee 24s linear infinite;
   font-size: clamp(32px, 5vw, 64px);
   font-weight: 800;
@@ -5693,6 +5694,31 @@ small,
   white-space: nowrap;
 }
 
+/* Current experience uses the existing proof-grid surface and a full-width editorial row. */
+.hr-proof-current {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.7fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding-block: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(110deg, rgba(2, 195, 157, .11), rgba(124, 58, 237, .035) 75%);
+}
+.hr-proof-current + .hr-proof { border-left: 0; }
+.hr-proof-current-heading { display: grid; gap: 8px; }
+.hr-proof-current-heading small { color: #b9b1d3; font-size: 11px; font-weight: 700; letter-spacing: .085em; }
+.hr-current-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: #5efce8; box-shadow: 0 0 10px rgba(94, 252, 232, .8); vertical-align: 2px; }
+.hr-proof-current-content { display: grid; gap: 7px; }
+.hr-proof-current .hr-proof-link { white-space: nowrap; }
+.timeline-item .tl-role small { display: inline-block; margin-top: 6px; color: #b9b1d3; font-size: 12px; font-weight: 600; }
+#dewu-experience { scroll-margin-top: 175px; }
+@media (max-width: 960px) {
+  .hr-proof-current { grid-template-columns: 1fr; gap: 12px; padding: 24px 4px; }
+  .hr-proof-current + .hr-proof { border-top: 0; }
+  #dewu-experience { scroll-margin-top: 120px; }
+}
+
 /* ---------- About: experience timeline ---------- */
 .about-timeline {
   padding-top: 8px;
@@ -5947,6 +5973,7 @@ small,
   display: flex;
   width: max-content;
   gap: 72px;
+  padding-inline-end: 72px;
   animation: endorseScroll 38s linear infinite;
 }
 
@@ -6136,6 +6163,7 @@ header.few-glass-header {
   }
   .endorse-track {
     gap: 44px;
+    padding-inline-end: 44px;
   }
 }
 

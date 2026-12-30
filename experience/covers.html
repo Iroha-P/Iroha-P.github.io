@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wednesday · 九张作品封面</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wednesday · 作品与实习履历封面</title>
 <link rel="stylesheet" href="../type.css">
 <style>
 *{box-sizing:border-box}body{background:#090b12;color:#f5f5fb;font:14px var(--mono);margin:0 auto;padding:3vw 4vw;max-width:1800px}
@@ -6,5 +6,5 @@ header,footer{display:flex;gap:24px;align-items:center;justify-content:space-bet
 </style>
 <header><h1>Wednesday</h1><a href="./">进入 3D 作品集 ↗</a></header>
 <main></main><footer>点击封面，查看对应的 3D 卡片。<a href="../launches.html">项目目录 ↗</a></footer>
-<script src="content.js?v=dual5"></script>
-<script>document.querySelector('main').innerHTML=SITE.cards.map((c,i)=>`<a href="./?work=${c.id}&back=1"><img alt="${c.title}" src="${c.image}"><h2><span>0${i+1}</span>${c.title}</h2></a>`).join('')</script></html>
+<script src="content.js?v=dewu20261230"></script>
+<script>document.querySelector('main').innerHTML=SITE.cards.map((c,i)=>`<a href="./?work=${c.id}&back=1"><img alt="${c.title}" src="${c.image}"><h2><span>${String(i+1).padStart(2,"0")}</span>${c.title}</h2></a>`).join('')</script></html>

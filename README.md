@@ -13,7 +13,9 @@
 
 </div>
 
-[简历版](https://iroha-p.github.io/)记录项目背景、设计取舍与验证方法。[3D 作品集](https://iroha-p.github.io/experience/)收录九个项目的演示。
+[简历版](https://iroha-p.github.io/)记录项目背景、设计取舍与验证方法。[3D 作品集](https://iroha-p.github.io/experience/)收录九个项目的演示与一张当前实习履历。
+
+**当前实习：得物｜AI 产品运营实习生（2026.12–至今）**。参与电商商机发现，关注商品信息筛选、匹配分析、利润测算口径与流程梳理。 [实习履历](https://iroha-p.github.io/about.html#dewu-experience) · [3D 履历展品](https://iroha-p.github.io/experience/#dewu)。
 
 [精选项目](#featured) · [技术专题](#engineering) · [更多作品](#more)
 
